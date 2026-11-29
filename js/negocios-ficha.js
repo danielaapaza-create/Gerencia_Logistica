@@ -527,7 +527,7 @@
       </article>
       ${v && km ? `<article class="ni-card ni-derived">
         <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Kilómetros recorridos ÷ viajes realizados.">${ic('route')}<div><small>RECORRIDO PROMEDIO POR VIAJE</small><strong>${nf(km.valor / v.valor)} <span>km</span></strong></div><em>Cálculo</em></div>
-        <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Viajes realizados ÷ unidades asignadas.">${ic('truck')}<div><small>VIAJES POR UNIDAD EN EL MES</small><strong>${nf(v.valor / tot)} <span>viajes</span></strong></div><em>Cálculo</em></div>
+        <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Viajes realizados ÷ unidades asignadas.">${ic('truck')}<div><small>VIAJES POR UNIDAD</small><strong>${nf(v.valor / tot)} <span>viajes</span></strong></div><em>Cálculo</em></div>
       </article>` : ''}
     </div>`;
   }

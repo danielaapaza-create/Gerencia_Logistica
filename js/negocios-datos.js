@@ -8,7 +8,9 @@
      - Costos, costo unitario, flota y volumen anual: "Volúmenes Año 2024".
      - Repartos (%, destinos, orígenes): diagrama de red (San Fernando: mensual;
        Chimu: anual). Las sumas se calcularon a partir de las cifras del diagrama.
-   El PDF no incluye viajes, km ni GPS: se muestran como pendientes.
+   El PDF no incluye viajes, km ni GPS: se muestran como pendientes, salvo
+   donde la jefatura ya validó los datos (Almacén central, nov. 2026).
+   Esta copia se regenera desde el Excel (leído con js/negocios-excel.js).
    Estructura:
      kpis[]      {titulo, valor, unidad, nota, icono, def}
      flota       {unidades, composicion[{label, valor}], tipo, detalle, imagen}
@@ -29,7 +31,6 @@ const negociosIndicadores = {
   "empresas": {
     "SAN FERNANDO": {
       "Pollo vivo": {
-        "area": "AVES VIVAS",
         "responsable": "Por confirmar",
         "kpis": [
           {
@@ -49,32 +50,6 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: granjas de engorde → clientes y plantas de beneficio."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "warehouse",
-            "nombre": "Granjas de engorde",
-            "desc": "Granjas Norte, Centro y Sur donde se cría el pollo.",
-            "dato": "Norte 77% · Centro 12% · Sur 12%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera de semitrailers y camiones.",
-            "dato": "69 unidades"
-          },
-          {
-            "icono": "store",
-            "nombre": "Clientes",
-            "desc": "Venta de pollo vivo a clientes de Lima, Sur y Provincia.",
-            "dato": "65% del volumen"
-          },
-          {
-            "icono": "factory",
-            "nombre": "Plantas de beneficio",
-            "desc": "Centros de beneficio avícola (CBA) Huaral y Chincha.",
-            "dato": "35% del volumen"
           }
         ],
         "bloques": [
@@ -124,7 +99,6 @@ const negociosIndicadores = {
             "pregunta": "¿A qué destinos atendemos?",
             "titulo": "Destinos del pollo vivo",
             "unidad": "pollos",
-            "sustantivo": "destino",
             "partes": [
               {
                 "label": "Clientes Lima",
@@ -147,6 +121,7 @@ const negociosIndicadores = {
                 "valor": 92000
               }
             ],
+            "sustantivo": "destino",
             "nota": "Volumen mensual del diagrama de red."
           },
           {
@@ -181,6 +156,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "AVES VIVAS",
         "flota": {
           "unidades": 69,
           "composicion": [
@@ -193,9 +173,31 @@ const negociosIndicadores = {
           "detalle": "58 semitrailers y 11 camiones · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "warehouse",
+            "nombre": "Granjas de engorde",
+            "desc": "Granjas Norte, Centro y Sur donde se cría el pollo.",
+            "dato": "Norte 77% · Centro 12% · Sur 12%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera de semitrailers y camiones.",
+            "dato": "69 unidades"
+          },
+          {
+            "icono": "store",
+            "nombre": "Clientes",
+            "desc": "Venta de pollo vivo a clientes de Lima, Sur y Provincia.",
+            "dato": "65% del volumen"
+          },
+          {
+            "icono": "factory",
+            "nombre": "Plantas de beneficio",
+            "desc": "Centros de beneficio avícola (CBA) Huaral y Chincha.",
+            "dato": "35% del volumen"
+          }
         ]
       },
       "Cerdo vivo": {
@@ -229,6 +231,31 @@ const negociosIndicadores = {
             "def": "Alimento balanceado enviado a granjas de cerdo en un mes."
           }
         ],
+        "bloques": [
+          {
+            "tipo": "split",
+            "capitulo": "entregas",
+            "pregunta": "¿De dónde llegan los cerdos al camal?",
+            "titulo": "Origen de los cerdos trasladados al camal",
+            "unidad": "cerdos",
+            "partes": [
+              {
+                "label": "Granjas de engorde",
+                "valor": 6100
+              },
+              {
+                "label": "Granjas reproductoras",
+                "valor": 920
+              }
+            ],
+            "nota": "Volumen mensual del diagrama de red."
+          }
+        ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
+          "Flota y costo logístico del negocio: no figuran en el PDF."
+        ],
         "flujo": [
           {
             "icono": "warehouse",
@@ -254,31 +281,6 @@ const negociosIndicadores = {
             "desc": "Destino de los cerdos para beneficio.",
             "dato": "7,020 cerdos/mes"
           }
-        ],
-        "bloques": [
-          {
-            "tipo": "split",
-            "capitulo": "entregas",
-            "pregunta": "¿De dónde llegan los cerdos al camal?",
-            "titulo": "Origen de los cerdos trasladados al camal",
-            "unidad": "cerdos",
-            "partes": [
-              {
-                "label": "Granjas de engorde",
-                "valor": 6100
-              },
-              {
-                "label": "Granjas reproductoras",
-                "valor": 920
-              }
-            ],
-            "nota": "Volumen mensual del diagrama de red."
-          }
-        ],
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Flota y costo logístico del negocio: no figuran en el PDF."
         ]
       },
       "Pavo vivo": {
@@ -321,6 +323,31 @@ const negociosIndicadores = {
             "def": "Alimento balanceado enviado a granjas de pavo en un mes."
           }
         ],
+        "bloques": [
+          {
+            "tipo": "split",
+            "capitulo": "entregas",
+            "pregunta": "¿A dónde van los pavitos?",
+            "titulo": "Pavitos a granja propia vs. venta",
+            "unidad": "pavitos",
+            "partes": [
+              {
+                "label": "Granja propia",
+                "valor": 169000
+              },
+              {
+                "label": "Venta",
+                "valor": 107000
+              }
+            ],
+            "nota": "Volumen mensual del diagrama de red."
+          }
+        ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
+          "Flota y costo logístico del negocio: no figuran en el PDF."
+        ],
         "flujo": [
           {
             "icono": "map-pin",
@@ -352,35 +379,9 @@ const negociosIndicadores = {
             "desc": "Destino del pavo vivo.",
             "dato": "148K pavos · 1,542 t"
           }
-        ],
-        "bloques": [
-          {
-            "tipo": "split",
-            "capitulo": "entregas",
-            "pregunta": "¿A dónde van los pavitos?",
-            "titulo": "Pavitos a granja propia vs. venta",
-            "unidad": "pavitos",
-            "partes": [
-              {
-                "label": "Granja propia",
-                "valor": 169000
-              },
-              {
-                "label": "Venta",
-                "valor": 107000
-              }
-            ],
-            "nota": "Volumen mensual del diagrama de red."
-          }
-        ],
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Flota y costo logístico del negocio: no figuran en el PDF."
         ]
       },
       "Pollo bebé": {
-        "area": "POLLO BB & HI",
         "responsable": "Hilmer Pinedo",
         "kpis": [
           {
@@ -400,32 +401,6 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: plantas de incubación → granjas de engorde y venta."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "factory",
-            "nombre": "Plantas de incubación",
-            "desc": "P.I Norte, P.I Tercera y P.I Sur.",
-            "dato": "36% · 35% · 29%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota en renting.",
-            "dato": "22 unidades"
-          },
-          {
-            "icono": "warehouse",
-            "nombre": "Granjas de engorde",
-            "desc": "Zonas Norte, Centro y Sur.",
-            "dato": "98.8% del volumen"
-          },
-          {
-            "icono": "store",
-            "nombre": "Venta",
-            "desc": "Venta de pollo bebé.",
-            "dato": "1.2% del volumen"
           }
         ],
         "bloques": [
@@ -475,7 +450,6 @@ const negociosIndicadores = {
             "pregunta": "¿A qué zonas atendemos?",
             "titulo": "Pollitos por zona de engorde",
             "unidad": "pollitos",
-            "sustantivo": "zona",
             "partes": [
               {
                 "label": "Zona Norte",
@@ -490,6 +464,7 @@ const negociosIndicadores = {
                 "valor": 147000
               }
             ],
+            "sustantivo": "zona",
             "nota": "Volumen mensual del diagrama de red."
           },
           {
@@ -518,6 +493,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "POLLO BB & HI",
         "flota": {
           "unidades": 22,
           "composicion": [
@@ -530,13 +510,34 @@ const negociosIndicadores = {
           "detalle": "22 unidades en renting",
           "imagen": "assets/img/flota/sf-pollo-bebe.jpg"
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "factory",
+            "nombre": "Plantas de incubación",
+            "desc": "P.I Norte, P.I Tercera y P.I Sur.",
+            "dato": "36% · 35% · 29%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota en renting.",
+            "dato": "22 unidades"
+          },
+          {
+            "icono": "warehouse",
+            "nombre": "Granjas de engorde",
+            "desc": "Zonas Norte, Centro y Sur.",
+            "dato": "98.8% del volumen"
+          },
+          {
+            "icono": "store",
+            "nombre": "Venta",
+            "desc": "Venta de pollo bebé.",
+            "dato": "1.2% del volumen"
+          }
         ]
       },
       "Huevo incubable": {
-        "area": "POLLO BB & HI",
         "responsable": "Hilmer Pinedo",
         "kpis": [
           {
@@ -556,26 +557,6 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: granjas reproductoras → plantas de incubación."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "warehouse",
-            "nombre": "Granjas reproductoras",
-            "desc": "GR Norte y GR Sur.",
-            "dato": "60% · 40%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "17 unidades"
-          },
-          {
-            "icono": "factory",
-            "nombre": "Plantas de incubación",
-            "desc": "P.I Norte y P.I Sur.",
-            "dato": "51% · 49%"
           }
         ],
         "bloques": [
@@ -641,6 +622,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "POLLO BB & HI",
         "flota": {
           "unidades": 17,
           "composicion": [
@@ -653,13 +639,28 @@ const negociosIndicadores = {
           "detalle": "17 unidades · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "warehouse",
+            "nombre": "Granjas reproductoras",
+            "desc": "GR Norte y GR Sur.",
+            "dato": "60% · 40%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "17 unidades"
+          },
+          {
+            "icono": "factory",
+            "nombre": "Plantas de incubación",
+            "desc": "P.I Norte y P.I Sur.",
+            "dato": "51% · 49%"
+          }
         ]
       },
       "Alimento balanceado": {
-        "area": "ALIMENTO BALANCEADO",
         "responsable": "Gustavo Zegarra",
         "kpis": [
           {
@@ -679,38 +680,6 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: plantas de alimento → granjas y venta."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "map-pin",
-            "nombre": "Puertos y almacén",
-            "desc": "Llegan los macroinsumos.",
-            "dato": ""
-          },
-          {
-            "icono": "factory",
-            "nombre": "Plantas de alimento",
-            "desc": "Plantas Chancay y Lurín.",
-            "dato": "59% · 41%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Tractos con tolva granelera.",
-            "dato": "62 unidades"
-          },
-          {
-            "icono": "warehouse",
-            "nombre": "Granjas",
-            "desc": "Pollo, pavo, cerdo y ponedora.",
-            "dato": "98.9% del volumen"
-          },
-          {
-            "icono": "store",
-            "nombre": "Venta de alimento",
-            "desc": "Venta AABB a terceros.",
-            "dato": "1.1% del volumen"
           }
         ],
         "bloques": [
@@ -756,7 +725,6 @@ const negociosIndicadores = {
             "pregunta": "¿A dónde va el alimento?",
             "titulo": "Destinos del alimento balanceado",
             "unidad": "t",
-            "sustantivo": "destino",
             "partes": [
               {
                 "label": "Pollo · zona Norte",
@@ -795,6 +763,7 @@ const negociosIndicadores = {
                 "valor": 152
               }
             ],
+            "sustantivo": "destino",
             "nota": "Volumen mensual del diagrama de red."
           },
           {
@@ -823,6 +792,12 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
+          "Confirmar si la composición propia / tercera (39 / 23) corresponde a las tolvas y los tractos son todos de terceros."
+        ],
+        "area": "ALIMENTO BALANCEADO",
         "flota": {
           "unidades": 62,
           "composicion": [
@@ -839,14 +814,40 @@ const negociosIndicadores = {
           "detalle": "62 unidades: tractos de flota tercera; tolvas 39 propias y 23 terceras",
           "imagen": "assets/img/flota/sf-alimento-balanceado.jpg"
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Confirmar si la composición propia / tercera (39 / 23) corresponde a las tolvas y los tractos son todos de terceros."
+        "flujo": [
+          {
+            "icono": "map-pin",
+            "nombre": "Puertos y almacén",
+            "desc": "Llegan los macroinsumos.",
+            "dato": ""
+          },
+          {
+            "icono": "factory",
+            "nombre": "Plantas de alimento",
+            "desc": "Plantas Chancay y Lurín.",
+            "dato": "59% · 41%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Tractos con tolva granelera.",
+            "dato": "62 unidades"
+          },
+          {
+            "icono": "warehouse",
+            "nombre": "Granjas",
+            "desc": "Pollo, pavo, cerdo y ponedora.",
+            "dato": "98.9% del volumen"
+          },
+          {
+            "icono": "store",
+            "nombre": "Venta de alimento",
+            "desc": "Venta AABB a terceros.",
+            "dato": "1.1% del volumen"
+          }
         ]
       },
       "Macroinsumos": {
-        "area": "MACRO INSUMOS",
         "responsable": "Por confirmar",
         "kpis": [
           {
@@ -866,32 +867,6 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los ingresos mensuales del diagrama: Puerto Callao y proveedor local."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "map-pin",
-            "nombre": "Puerto Callao / proveedor local",
-            "desc": "Ingreso de macroinsumos.",
-            "dato": "95% · 5%"
-          },
-          {
-            "icono": "warehouse",
-            "nombre": "Almacén tercero",
-            "desc": "Parte del volumen se almacena antes de ir a planta.",
-            "dato": "17% del volumen"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "150 unidades"
-          },
-          {
-            "icono": "factory",
-            "nombre": "Plantas de alimento",
-            "desc": "Plantas Chancay y Lurín.",
-            "dato": "59% · 41%"
           }
         ],
         "bloques": [
@@ -975,6 +950,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "MACRO INSUMOS",
         "flota": {
           "unidades": 150,
           "composicion": [
@@ -987,52 +967,71 @@ const negociosIndicadores = {
           "detalle": "150 unidades · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "map-pin",
+            "nombre": "Puerto Callao / proveedor local",
+            "desc": "Ingreso de macroinsumos.",
+            "dato": "95% · 5%"
+          },
+          {
+            "icono": "warehouse",
+            "nombre": "Almacén tercero",
+            "desc": "Parte del volumen se almacena antes de ir a planta.",
+            "dato": "17% del volumen"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "150 unidades"
+          },
+          {
+            "icono": "factory",
+            "nombre": "Plantas de alimento",
+            "desc": "Plantas Chancay y Lurín.",
+            "dato": "59% · 41%"
+          }
         ]
       },
       "Almacén central": {
-        "area": "ALMACEN CENTRAL",
-        "responsable": "Por confirmar",
+        "responsable": "Supervisores: Miguel Burgos / Eduardo Trujillo",
         "kpis": [
           {
             "label": "Toneladas despachadas",
             "titulo": "Toneladas despachadas",
-            "valor": 4565,
+            "valor": 5425,
             "unidad": "t",
-            "nota": "Año 2024 · calculado: S/ 819K ÷ S/ 179.4 por t",
+            "nota": "Dato validado por la jefatura.",
             "icono": "weight",
             "def": "Materiales e insumos despachados desde el almacén central durante 2024."
           },
           {
             "label": "Toneladas por mes",
             "titulo": "Toneladas por mes",
-            "valor": 404.6,
+            "valor": 452.1,
             "unidad": "t",
-            "nota": "Volumen mensual del diagrama de red (PDF).",
+            "nota": "Promedio mensual: toneladas del año ÷ 12.",
             "icono": "calendar",
-            "def": "Suma de los despachos mensuales por destino del diagrama."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "warehouse",
-            "nombre": "Almacén central",
-            "desc": "Recepción y almacenamiento de materiales e insumos.",
-            "dato": ""
+            "def": "Toneladas despachadas en el año divididas entre 12 meses."
           },
           {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 666,
+            "unidad": "viajes",
+            "nota": "Dato validado por la jefatura.",
             "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "7 unidades"
+            "def": "Viajes realizados por la flota del almacén central en el año."
           },
           {
-            "icono": "flag",
-            "nombre": "Destinos",
-            "desc": "Granjas, plantas, almacenes y CDs.",
-            "dato": "18 destinos"
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 216533,
+            "unidad": "km",
+            "nota": "Dato validado por la jefatura.",
+            "icono": "route",
+            "def": "Kilómetros recorridos por la flota del almacén central en el año."
           }
         ],
         "bloques": [
@@ -1042,109 +1041,126 @@ const negociosIndicadores = {
             "pregunta": "¿A qué destinos atendemos?",
             "titulo": "Despachos por destino",
             "unidad": "t",
-            "sustantivo": "destino",
             "partes": [
               {
                 "label": "Granjas reproductoras Norte",
-                "valor": 80
+                "valor": 870.5
               },
               {
                 "label": "Granjas reproductoras Sur",
-                "valor": 68
+                "valor": 520.9
               },
               {
                 "label": "Granjas de engorde Sur",
-                "valor": 55
+                "valor": 456.1
               },
               {
                 "label": "Planta beneficio Huaral",
-                "valor": 34
+                "valor": 1221.8
               },
               {
                 "label": "Planta beneficio Chincha",
-                "valor": 30
+                "valor": 508
               },
               {
                 "label": "Almacenes y CDs",
-                "valor": 24
+                "valor": 133.2
               },
               {
                 "label": "Granjas de engorde Norte",
-                "valor": 23
+                "valor": 539.8
               },
               {
                 "label": "Granjas de engorde pavo",
-                "valor": 17.7
+                "valor": 221.4
               },
               {
                 "label": "Granja ponedora",
-                "valor": 17.1
+                "valor": 289.9
               },
               {
                 "label": "Planta procesados",
-                "valor": 15
+                "valor": 238.7
               },
               {
                 "label": "Granjas reproductoras pavo",
-                "valor": 9.7
+                "valor": 92.1
               },
               {
                 "label": "Planta incubación Norte",
-                "valor": 6.2
+                "valor": 103.4
               },
               {
                 "label": "Planta alimento Lurín",
-                "valor": 6.1
+                "valor": 52.7
               },
               {
                 "label": "Planta incubación Sur",
-                "valor": 5.3
+                "valor": 65.4
               },
               {
                 "label": "Planta incubación Centro",
-                "valor": 5.3
+                "valor": 42
               },
               {
                 "label": "Granjas de engorde cerdo",
-                "valor": 3.6
+                "valor": 44.8
               },
               {
                 "label": "Planta alimento Chancay",
-                "valor": 3
+                "valor": 48.7
               },
               {
                 "label": "Planta incubación pavo",
-                "valor": 1.6
+                "valor": 26.3
+              },
+              {
+                "label": "Planta beneficio Cerdo",
+                "valor": 2.4
+              },
+              {
+                "label": "Centros Agris",
+                "valor": 5.5
+              },
+              {
+                "label": "Centro Productivo",
+                "valor": 54
               }
             ],
-            "nota": "Volumen mensual del diagrama de red."
+            "sustantivo": "destino",
+            "nota": "Toneladas despachadas por destino en el año (dato de la jefatura)."
           },
           {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
-                "valor": 819000,
-                "moneda": true
+                "valor": 2987055,
+                "moneda": true,
+                "nota": "Incluye S/ 350 mil de INDECI"
               },
               {
                 "label": "Costo por tonelada",
-                "valor": 179.4,
-                "moneda": true,
-                "decimales": 1
+                "valor": 178,
+                "moneda": true
               },
               {
                 "label": "Peso en el costo logístico total",
                 "valor": 1,
-                "unidad": "%",
-                "nota": "Según el PDF"
+                "unidad": "%"
               }
             ]
           }
         ],
+        "pendientes": [
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
+          "Confirmar unidades y GPS: la jefatura indica 7 unidades, pero también \"8 unidades\" en el detalle y 8 con GPS.",
+          "Confirmar el año de las cifras validadas (toneladas, viajes, km y costo)."
+        ],
+        "area": "ALMACEN CENTRAL",
         "flota": {
           "unidades": 7,
           "composicion": [
@@ -1157,16 +1173,30 @@ const negociosIndicadores = {
           "detalle": "7 unidades · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "El PDF indica \"Toneladas: 4.5M\", pero S/ 819K ÷ S/ 179.4 por t da ≈4.6 mil t. Se muestra el valor calculado: confirmar."
+        "flujo": [
+          {
+            "icono": "warehouse",
+            "nombre": "Almacén central",
+            "desc": "Recepción y almacenamiento de materiales e insumos.",
+            "dato": ""
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "7 unidades · 666 viajes"
+          },
+          {
+            "icono": "flag",
+            "nombre": "Destinos",
+            "desc": "Granjas, plantas, almacenes y CDs.",
+            "dato": "21 destinos"
+          }
         ]
       }
     },
     "CHIMU": {
       "Pollo vivo": {
-        "area": "AVES VIVAS",
         "responsable": "José Obregoso / Clevex",
         "kpis": [
           {
@@ -1177,32 +1207,6 @@ const negociosIndicadores = {
             "nota": "Año 2024 (PDF).",
             "icono": "bird",
             "def": "Pollos vivos transportados de las ruedas (granjas de engorde) a clientes y planta de beneficio durante 2024."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "warehouse",
-            "nombre": "Ruedas de engorde",
-            "desc": "Rueda Norte, Centro y Sur.",
-            "dato": "33% · 44% · 23%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "51 unidades"
-          },
-          {
-            "icono": "store",
-            "nombre": "Clientes",
-            "desc": "Venta de pollo vivo.",
-            "dato": "76% del volumen"
-          },
-          {
-            "icono": "factory",
-            "nombre": "CBA Trujillo",
-            "desc": "Centro de beneficio avícola.",
-            "dato": "24% del volumen"
           }
         ],
         "bloques": [
@@ -1230,7 +1234,6 @@ const negociosIndicadores = {
             "pregunta": "¿Desde qué ruedas sale?",
             "titulo": "Pollos por rueda de engorde",
             "unidad": "pollos",
-            "sustantivo": "origen",
             "partes": [
               {
                 "label": "Rueda Centro",
@@ -1245,6 +1248,7 @@ const negociosIndicadores = {
                 "valor": 7300000
               }
             ],
+            "sustantivo": "origen",
             "nota": "Volumen anual del diagrama de red (PDF)."
           },
           {
@@ -1279,6 +1283,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "AVES VIVAS",
         "flota": {
           "unidades": 51,
           "composicion": [
@@ -1291,13 +1300,34 @@ const negociosIndicadores = {
           "detalle": "33 camiones, 11 semitrailers y 7 trailers · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "warehouse",
+            "nombre": "Ruedas de engorde",
+            "desc": "Rueda Norte, Centro y Sur.",
+            "dato": "33% · 44% · 23%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "51 unidades"
+          },
+          {
+            "icono": "store",
+            "nombre": "Clientes",
+            "desc": "Venta de pollo vivo.",
+            "dato": "76% del volumen"
+          },
+          {
+            "icono": "factory",
+            "nombre": "CBA Trujillo",
+            "desc": "Centro de beneficio avícola.",
+            "dato": "24% del volumen"
+          }
         ]
       },
       "Pollo bebé": {
-        "area": "POLLO BB & HI",
         "responsable": "José Obregoso / Clevex",
         "kpis": [
           {
@@ -1308,26 +1338,6 @@ const negociosIndicadores = {
             "nota": "Año 2024 (PDF).",
             "icono": "bird",
             "def": "Pollitos bebé transportados de las plantas de incubación a las ruedas durante 2024."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "factory",
-            "nombre": "Plantas de incubación",
-            "desc": "PI Trujillo y PI Chiclayo.",
-            "dato": "98% · 2%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Renting y flota propia.",
-            "dato": "6 unidades"
-          },
-          {
-            "icono": "warehouse",
-            "nombre": "Ruedas de engorde",
-            "desc": "Rueda Norte, Sur y Centro.",
-            "dato": ""
           }
         ],
         "bloques": [
@@ -1355,7 +1365,6 @@ const negociosIndicadores = {
             "pregunta": "¿A qué ruedas atendemos?",
             "titulo": "Pollitos por rueda de destino",
             "unidad": "pollitos",
-            "sustantivo": "rueda",
             "partes": [
               {
                 "label": "Rueda Norte",
@@ -1370,6 +1379,7 @@ const negociosIndicadores = {
                 "valor": 16900000
               }
             ],
+            "sustantivo": "rueda",
             "nota": "Volumen anual del diagrama de red (PDF)."
           },
           {
@@ -1398,6 +1408,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "POLLO BB & HI",
         "flota": {
           "unidades": 6,
           "composicion": [
@@ -1414,13 +1429,28 @@ const negociosIndicadores = {
           "detalle": "6 unidades: 3 propias y 3 en renting",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "factory",
+            "nombre": "Plantas de incubación",
+            "desc": "PI Trujillo y PI Chiclayo.",
+            "dato": "98% · 2%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Renting y flota propia.",
+            "dato": "6 unidades"
+          },
+          {
+            "icono": "warehouse",
+            "nombre": "Ruedas de engorde",
+            "desc": "Rueda Norte, Sur y Centro.",
+            "dato": ""
+          }
         ]
       },
       "Huevo incubable": {
-        "area": "POLLO BB & HI",
         "responsable": "José Obregoso / Clevex",
         "kpis": [
           {
@@ -1431,26 +1461,6 @@ const negociosIndicadores = {
             "nota": "Año 2024 (PDF).",
             "icono": "egg",
             "def": "Huevos incubables transportados de las granjas reproductoras a las plantas de incubación durante 2024."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "warehouse",
-            "nombre": "Granjas reproductoras",
-            "desc": "GR Sausal y GR Mocan.",
-            "dato": "91% · 9%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "3 unidades"
-          },
-          {
-            "icono": "factory",
-            "nombre": "Plantas de incubación",
-            "desc": "PI Trujillo y PI Chiclayo.",
-            "dato": ""
           }
         ],
         "bloques": [
@@ -1516,6 +1526,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "POLLO BB & HI",
         "flota": {
           "unidades": 3,
           "composicion": [
@@ -1528,13 +1543,28 @@ const negociosIndicadores = {
           "detalle": "3 unidades · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "warehouse",
+            "nombre": "Granjas reproductoras",
+            "desc": "GR Sausal y GR Mocan.",
+            "dato": "91% · 9%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "3 unidades"
+          },
+          {
+            "icono": "factory",
+            "nombre": "Plantas de incubación",
+            "desc": "PI Trujillo y PI Chiclayo.",
+            "dato": ""
+          }
         ]
       },
       "Alimento balanceado": {
-        "area": "ALIMENTO BALANCEADO",
         "responsable": "José Obregoso / Clevex",
         "kpis": [
           {
@@ -1545,32 +1575,6 @@ const negociosIndicadores = {
             "nota": "Año 2024 (PDF).",
             "icono": "weight",
             "def": "Alimento balanceado transportado desde los molinos durante 2024."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "map-pin",
-            "nombre": "Puertos y almacén tercero",
-            "desc": "Paita y Salaverry.",
-            "dato": ""
-          },
-          {
-            "icono": "factory",
-            "nombre": "Molinos",
-            "desc": "Milagro, Trujillo y Sullana.",
-            "dato": "19% · 49% · 32%"
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Camiones y semitrailers.",
-            "dato": "30 unidades"
-          },
-          {
-            "icono": "warehouse",
-            "nombre": "Granjas",
-            "desc": "Ruedas de engorde y granjas reproductoras.",
-            "dato": "6 destinos"
           }
         ],
         "bloques": [
@@ -1602,7 +1606,6 @@ const negociosIndicadores = {
             "pregunta": "¿A dónde va el alimento?",
             "titulo": "Destinos del alimento balanceado",
             "unidad": "t",
-            "sustantivo": "destino",
             "partes": [
               {
                 "label": "Rueda Sur",
@@ -1629,6 +1632,7 @@ const negociosIndicadores = {
                 "valor": 1900
               }
             ],
+            "sustantivo": "destino",
             "nota": "Volumen anual del diagrama de red (PDF)."
           },
           {
@@ -1657,6 +1661,12 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
+          "Confirmar la composición de la flota de alimento (camiones, tractos y semitrailers)."
+        ],
+        "area": "ALIMENTO BALANCEADO",
         "flota": {
           "unidades": 30,
           "composicion": [
@@ -1677,14 +1687,34 @@ const negociosIndicadores = {
           "detalle": "3 camiones y 27 semitrailers (23 propios, 4 terceros); 27 tractos de flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Confirmar la composición de la flota de alimento (camiones, tractos y semitrailers)."
+        "flujo": [
+          {
+            "icono": "map-pin",
+            "nombre": "Puertos y almacén tercero",
+            "desc": "Paita y Salaverry.",
+            "dato": ""
+          },
+          {
+            "icono": "factory",
+            "nombre": "Molinos",
+            "desc": "Milagro, Trujillo y Sullana.",
+            "dato": "19% · 49% · 32%"
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Camiones y semitrailers.",
+            "dato": "30 unidades"
+          },
+          {
+            "icono": "warehouse",
+            "nombre": "Granjas",
+            "desc": "Ruedas de engorde y granjas reproductoras.",
+            "dato": "6 destinos"
+          }
         ]
       },
       "Macroinsumos": {
-        "area": "MACRO INSUMOS",
         "responsable": "José Obregoso / Clevex",
         "kpis": [
           {
@@ -1695,32 +1725,6 @@ const negociosIndicadores = {
             "nota": "Año 2024 (PDF).",
             "icono": "weight",
             "def": "Macroinsumos transportados de puertos y almacén tercero a molinos durante 2024."
-          }
-        ],
-        "flujo": [
-          {
-            "icono": "map-pin",
-            "nombre": "Puertos",
-            "desc": "Paita y Salaverry.",
-            "dato": "42% · 58%"
-          },
-          {
-            "icono": "warehouse",
-            "nombre": "Almacén tercero",
-            "desc": "Almacenamiento antes de molino.",
-            "dato": ""
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "18 unidades"
-          },
-          {
-            "icono": "factory",
-            "nombre": "Molinos",
-            "desc": "Milagro, Trujillo y Sullana.",
-            "dato": ""
           }
         ],
         "bloques": [
@@ -1768,6 +1772,11 @@ const negociosIndicadores = {
             ]
           }
         ],
+        "pendientes": [
+          "Viajes y kilómetros recorridos: no figuran en el PDF.",
+          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        ],
+        "area": "MACRO INSUMOS",
         "flota": {
           "unidades": 18,
           "composicion": [
@@ -1780,43 +1789,62 @@ const negociosIndicadores = {
           "detalle": "18 unidades · flota tercera",
           "imagen": ""
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
-        ]
-      },
-      "Almacén central": {
-        "area": "ALMACEN CENTRAL",
-        "responsable": "José Obregoso / Clevex",
-        "kpis": [
-          {
-            "label": "Toneladas despachadas",
-            "titulo": "Toneladas despachadas",
-            "valor": 700,
-            "unidad": "t",
-            "nota": "Año 2024 (PDF).",
-            "icono": "weight",
-            "def": "Materiales e insumos despachados desde el almacén central durante 2024."
-          }
-        ],
         "flujo": [
           {
+            "icono": "map-pin",
+            "nombre": "Puertos",
+            "desc": "Paita y Salaverry.",
+            "dato": "42% · 58%"
+          },
+          {
             "icono": "warehouse",
-            "nombre": "Almacén central",
-            "desc": "Recepción y almacenamiento.",
+            "nombre": "Almacén tercero",
+            "desc": "Almacenamiento antes de molino.",
             "dato": ""
           },
           {
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
-            "dato": "1 unidad"
+            "dato": "18 unidades"
           },
           {
-            "icono": "flag",
-            "nombre": "Destinos",
-            "desc": "Ruedas, plantas, molinos y granjas.",
-            "dato": "11 destinos"
+            "icono": "factory",
+            "nombre": "Molinos",
+            "desc": "Milagro, Trujillo y Sullana.",
+            "dato": ""
+          }
+        ]
+      },
+      "Almacén central": {
+        "responsable": "Supervisor: Rolando Alvarado",
+        "kpis": [
+          {
+            "label": "Toneladas despachadas",
+            "titulo": "Toneladas despachadas",
+            "valor": 1529,
+            "unidad": "t",
+            "nota": "Año 2025 · dato validado por la jefatura.",
+            "icono": "weight",
+            "def": "Materiales e insumos despachados desde el almacén central durante 2024."
+          },
+          {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 170,
+            "unidad": "viajes",
+            "nota": "Año 2025 · dato validado por la jefatura.",
+            "icono": "truck",
+            "def": "Viajes realizados por la flota del almacén central en el año."
+          },
+          {
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 61733,
+            "unidad": "km",
+            "nota": "Año 2025 · dato validado por la jefatura.",
+            "icono": "route",
+            "def": "Kilómetros recorridos por la flota del almacén central en el año."
           }
         ],
         "bloques": [
@@ -1826,35 +1854,34 @@ const negociosIndicadores = {
             "pregunta": "¿A qué destinos atendemos?",
             "titulo": "Despachos por destino",
             "unidad": "t",
-            "sustantivo": "destino",
             "partes": [
               {
                 "label": "Rueda Centro",
-                "valor": 26.2
+                "valor": 27.5
               },
               {
                 "label": "Rueda Norte",
-                "valor": 20.1
+                "valor": 21.1
               },
               {
                 "label": "PI Trujillo",
-                "valor": 8.2
+                "valor": 8.6
               },
               {
                 "label": "GR Sausal",
-                "valor": 7.5
+                "valor": 7.9
               },
               {
                 "label": "Rueda Sur",
-                "valor": 6.2
+                "valor": 6.5
               },
               {
                 "label": "GR Levante Facala",
-                "valor": 5.5
+                "valor": 5.8
               },
               {
                 "label": "GR Mocan",
-                "valor": 3.2
+                "valor": 3.4
               },
               {
                 "label": "PI Chiclayo",
@@ -1873,13 +1900,14 @@ const negociosIndicadores = {
                 "valor": 0.1
               }
             ],
-            "nota": "Toneladas por destino del diagrama de red."
+            "sustantivo": "destino",
+            "nota": "Toneladas por destino · año 2025 (dato de la jefatura)."
           },
           {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico · año 2025",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1888,34 +1916,49 @@ const negociosIndicadores = {
               },
               {
                 "label": "Costo por tonelada",
-                "valor": 300.2,
+                "valor": 220,
                 "moneda": true,
                 "decimales": 1
               },
               {
                 "label": "Peso en el costo logístico total",
                 "valor": 1,
-                "unidad": "%",
-                "nota": "Según el PDF"
+                "unidad": "%"
               }
             ]
           }
         ],
+        "pendientes": [
+          "Confirmar el tipo de flota de la unidad (la jefatura indica que no es flota tercera)."
+        ],
+        "area": "ALMACEN CENTRAL",
         "flota": {
           "unidades": 1,
-          "composicion": [
-            {
-              "label": "Flota tercera (FT)",
-              "valor": 1
-            }
-          ],
+          "composicion": [],
           "tipo": "Camión",
-          "detalle": "1 unidad · flota tercera",
-          "imagen": ""
+          "detalle": "1 unidad con GPS (4GFlota)",
+          "imagen": "",
+          "gps": 1
         },
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
+        "flujo": [
+          {
+            "icono": "warehouse",
+            "nombre": "Almacén central",
+            "desc": "Recepción y almacenamiento.",
+            "dato": ""
+          },
+          {
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "1 unidad con GPS (4GFlota).",
+            "dato": "1 unidad · 170 viajes"
+          },
+          {
+            "icono": "flag",
+            "nombre": "Destinos",
+            "desc": "Ruedas, plantas, molinos y granjas.",
+            "dato": "11 destinos"
+          }
         ]
       },
       "Cerdo vivo": {
