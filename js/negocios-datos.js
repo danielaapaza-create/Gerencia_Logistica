@@ -9,7 +9,8 @@
      - Repartos (%, destinos, orígenes): diagrama de red (San Fernando: mensual;
        Chimu: anual). Las sumas se calcularon a partir de las cifras del diagrama.
    El PDF no incluye viajes, km ni GPS: se muestran como pendientes, salvo
-   donde la jefatura ya validó los datos (Almacén central, nov. 2026).
+   donde la jefatura ya validó los datos (Almacén central; viajes, km y GPS
+   de Pollo bebé, Huevo incubable y Alimento balanceado SF).
    Esta copia se regenera desde el Excel (leído con js/negocios-excel.js).
    Estructura:
      kpis[]      {titulo, valor, unidad, nota, icono, def}
@@ -401,6 +402,24 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: plantas de incubación → granjas de engorde y venta."
+          },
+          {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 384,
+            "unidad": "viajes",
+            "nota": "Promedio mensual 2026 · 2025: 348",
+            "icono": "truck",
+            "def": "Promedio de viajes realizados por mes."
+          },
+          {
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 119571,
+            "unidad": "km",
+            "nota": "Promedio mensual 2026 · 2025: 118,865",
+            "icono": "route",
+            "def": "Promedio de kilómetros recorridos por mes."
           }
         ],
         "bloques": [
@@ -493,10 +512,7 @@ const negociosIndicadores = {
             ]
           }
         ],
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
-        ],
+        "pendientes": [],
         "area": "POLLO BB & HI",
         "flota": {
           "unidades": 22,
@@ -508,7 +524,8 @@ const negociosIndicadores = {
           ],
           "tipo": "Furgón",
           "detalle": "22 unidades en renting",
-          "imagen": "assets/img/flota/sf-pollo-bebe.jpg"
+          "imagen": "assets/img/flota/sf-pollo-bebe.jpg",
+          "gps": 22
         },
         "flujo": [
           {
@@ -557,6 +574,24 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: granjas reproductoras → plantas de incubación."
+          },
+          {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 710,
+            "unidad": "viajes",
+            "nota": "Promedio mensual 2026 · 2025: 603",
+            "icono": "truck",
+            "def": "Promedio de viajes realizados por mes."
+          },
+          {
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 174219,
+            "unidad": "km",
+            "nota": "Promedio mensual 2026 · 2025: 182,068",
+            "icono": "route",
+            "def": "Promedio de kilómetros recorridos por mes."
           }
         ],
         "bloques": [
@@ -622,10 +657,7 @@ const negociosIndicadores = {
             ]
           }
         ],
-        "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
-        ],
+        "pendientes": [],
         "area": "POLLO BB & HI",
         "flota": {
           "unidades": 17,
@@ -637,7 +669,8 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "17 unidades · flota tercera",
-          "imagen": ""
+          "imagen": "",
+          "gps": 17
         },
         "flujo": [
           {
@@ -680,6 +713,24 @@ const negociosIndicadores = {
             "nota": "Volumen mensual del diagrama de red (PDF).",
             "icono": "calendar",
             "def": "Suma de los flujos mensuales del diagrama: plantas de alimento → granjas y venta."
+          },
+          {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 2911,
+            "unidad": "viajes",
+            "nota": "Promedio mensual 2026 · 2025: 2,809",
+            "icono": "truck",
+            "def": "Promedio de viajes realizados por mes."
+          },
+          {
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 527179,
+            "unidad": "km",
+            "nota": "Promedio mensual 2026 · 2025: 536,836",
+            "icono": "route",
+            "def": "Promedio de kilómetros recorridos por mes."
           }
         ],
         "bloques": [
@@ -793,9 +844,8 @@ const negociosIndicadores = {
           }
         ],
         "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Confirmar si la composición propia / tercera (39 / 23) corresponde a las tolvas y los tractos son todos de terceros."
+          "Confirmar si la composición propia / tercera (39 / 23) corresponde a las tolvas y los tractos son todos de terceros.",
+          "Cobertura GPS: la jefatura reporta 65 unidades con Segurtrack (2026), más que las 62 unidades registradas. Confirmar el total de la flota."
         ],
         "area": "ALIMENTO BALANCEADO",
         "flota": {

@@ -342,7 +342,12 @@
     if (u) {
       const cu = conUnidad(u.valor, u.unidad);
       const per = /2024/.test(u.nota || '') ? ' en 2024' : /mensual/i.test(u.nota || '') ? ' al mes' : '';
-      items.push([kpiInfo(u).icono, 'Volumen', `Movilizamos <b>${cu.num} ${cu.txt}</b>${per}${v ? ` en <b>${nf(v.valor)} viajes</b>` : ''}${km ? ` y <b>${corto(km.valor)} km</b>` : ''}.`, 'ni-c-volumen']);
+      // Viajes y km mensuales: no se mezclan con un volumen anual en la misma frase.
+      const recMes = /mensual/i.test((v || km || {}).nota || ''), mismoPer = !(v || km) || recMes === (per === ' al mes');
+      const rec = `${v ? ` <b>${nf(v.valor)} viajes</b>` : ''}${v && km ? ' y' : ''}${km ? ` <b>${corto(km.valor)} km</b>` : ''}`;
+      items.push([kpiInfo(u).icono, 'Volumen', mismoPer
+        ? `Movilizamos <b>${cu.num} ${cu.txt}</b>${per}${rec ? ' en' + rec : ''}.`
+        : `Movilizamos <b>${cu.num} ${cu.txt}</b>${per}. La flota hace${rec}${recMes ? ' al mes en promedio' : ''}.`, 'ni-c-volumen']);
     }
     if (f) items.push(['truck', 'Recursos', `Operamos con <b>${nf(f.unidades)} ${f.unidades === 1 ? 'unidad' : 'unidades'}</b>: ${composicion(f).map(c => `${nf(c.valor)} ${e(c.label)}`).join(', ')}.`, 'ni-c-recursos']);
     if (entregas[0]) {
@@ -364,7 +369,7 @@
     const t = kp('tonelada'), v = kp('viajes'), km = kp('km');
     const ind = {
       carga: t ? `${corto(t.valor)} t transportadas` : '',
-      transporte: [v ? `${nf(v.valor)} viajes` : '', km ? `${corto(km.valor)} km` : ''].filter(Boolean).join(' · '),
+      transporte: [v ? `${nf(v.valor)} viajes` : '', km ? `${corto(km.valor)} km` : ''].filter(Boolean).join(' · ') + ((v || km) && /mensual/i.test((v || km).nota || '') ? ' al mes' : ''),
       entrega: (() => {
         const b = entregas[0]; if (!b) return '';
         const tot = b.partes.reduce((s, p) => s + p.valor, 0) || 1;
@@ -527,7 +532,7 @@
       </article>
       ${v && km ? `<article class="ni-card ni-derived">
         <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Kilómetros recorridos ÷ viajes realizados.">${ic('route')}<div><small>RECORRIDO PROMEDIO POR VIAJE</small><strong>${nf(km.valor / v.valor)} <span>km</span></strong></div><em>Cálculo</em></div>
-        <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Viajes realizados ÷ unidades asignadas.">${ic('truck')}<div><small>VIAJES POR UNIDAD</small><strong>${nf(v.valor / tot)} <span>viajes</span></strong></div><em>Cálculo</em></div>
+        <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Viajes realizados ÷ unidades asignadas.">${ic('truck')}<div><small>VIAJES POR UNIDAD${/mensual/i.test(v.nota || '') ? ' AL MES' : ''}</small><strong>${nf(v.valor / tot)} <span>viajes</span></strong></div><em>Cálculo</em></div>
       </article>` : ''}
     </div>`;
   }
