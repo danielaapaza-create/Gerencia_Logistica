@@ -349,7 +349,10 @@
         ? `Movilizamos <b>${cu.num} ${cu.txt}</b>${per}${rec ? ' en' + rec : ''}.`
         : `Movilizamos <b>${cu.num} ${cu.txt}</b>${per}. La flota hace${rec}${recMes ? ' al mes en promedio' : ''}.`, 'ni-c-volumen']);
     }
-    if (f) items.push(['truck', 'Recursos', `Operamos con <b>${nf(f.unidades)} ${f.unidades === 1 ? 'unidad' : 'unidades'}</b>: ${composicion(f).map(c => `${nf(c.valor)} ${e(c.label)}`).join(', ')}.`, 'ni-c-recursos']);
+    if (f) {
+      const comp = composicion(f).map(c => `${nf(c.valor)} ${e(c.label)}`).join(', ');
+      items.push(['truck', 'Recursos', `Operamos con <b>${nf(f.unidades)} ${f.unidades === 1 ? 'unidad' : 'unidades'}</b>${comp ? ': ' + comp : f.tipo ? ' (' + e(f.tipo.toLowerCase()) + ')' : ''}.`, 'ni-c-recursos']);
+    }
     if (entregas[0]) {
       const b = entregas[0], tot = b.partes.reduce((s, p) => s + p.valor, 0) || 1;
       const top = [...b.partes].sort((a, c) => c.valor - a.valor)[0];

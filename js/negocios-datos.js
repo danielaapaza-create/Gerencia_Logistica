@@ -844,25 +844,16 @@ const negociosIndicadores = {
           }
         ],
         "pendientes": [
-          "Confirmar si la composición propia / tercera (39 / 23) corresponde a las tolvas y los tractos son todos de terceros.",
-          "Cobertura GPS: la jefatura reporta 65 unidades con Segurtrack (2026), más que las 62 unidades registradas. Confirmar el total de la flota."
+          "Confirmar cuántas de las 65 unidades son propias y cuántas de terceros (antes: tolvas 39 propias y 23 terceras sobre 62)."
         ],
         "area": "ALIMENTO BALANCEADO",
         "flota": {
-          "unidades": 62,
-          "composicion": [
-            {
-              "label": "Flota propia (FP)",
-              "valor": 39
-            },
-            {
-              "label": "Flota tercera (FT)",
-              "valor": 23
-            }
-          ],
+          "unidades": 65,
+          "composicion": [],
           "tipo": "Tracto + tolva granelera",
-          "detalle": "62 unidades: tractos de flota tercera; tolvas 39 propias y 23 terceras",
-          "imagen": "assets/img/flota/sf-alimento-balanceado.jpg"
+          "detalle": "65 unidades · tracto + tolva granelera",
+          "imagen": "assets/img/flota/sf-alimento-balanceado.jpg",
+          "gps": 65
         },
         "flujo": [
           {
@@ -881,7 +872,7 @@ const negociosIndicadores = {
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Tractos con tolva granelera.",
-            "dato": "62 unidades"
+            "dato": "65 unidades"
           },
           {
             "icono": "warehouse",
