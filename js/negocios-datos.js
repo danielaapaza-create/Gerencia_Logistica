@@ -843,15 +843,22 @@ const negociosIndicadores = {
             ]
           }
         ],
-        "pendientes": [
-          "Confirmar cuántas de las 65 unidades son propias y cuántas de terceros (antes: tolvas 39 propias y 23 terceras sobre 62)."
-        ],
+        "pendientes": [],
         "area": "ALIMENTO BALANCEADO",
         "flota": {
           "unidades": 65,
-          "composicion": [],
+          "composicion": [
+            {
+              "label": "Flota propia (FP)",
+              "valor": 33
+            },
+            {
+              "label": "Flota tercera (FT)",
+              "valor": 32
+            }
+          ],
           "tipo": "Tracto + tolva granelera",
-          "detalle": "65 unidades · tracto + tolva granelera",
+          "detalle": "65 unidades: 33 propias y 32 de terceros",
           "imagen": "assets/img/flota/sf-alimento-balanceado.jpg",
           "gps": 65
         },
@@ -871,7 +878,7 @@ const negociosIndicadores = {
           {
             "icono": "truck",
             "nombre": "Transporte",
-            "desc": "Tractos con tolva granelera.",
+            "desc": "Tractos con tolva granelera, propios y de terceros.",
             "dato": "65 unidades"
           },
           {
