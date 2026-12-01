@@ -330,7 +330,7 @@
     const resProm = resultados.some(b => (b.items || []).some(i => /promedio/i.test(i.label)));
     if (resultados.length) cap('ni-c-resultados', 'trending-up', 'Resultados', resultados[0].pregunta || '¿Qué resultados obtuvimos?',
       resProm ? 'Indicadores de resultado del periodo y su comparación con el promedio mensual.' : 'Costo logístico del año y costo por unidad movilizada.', resultados.map(b => statsCard(b, kp)).join(''));
-    cap('ni-c-atencion', 'circle-alert', 'Atención', '¿Qué información requiere atención?',
+    if (atencion.length) cap('ni-c-atencion', 'circle-alert', 'Atención', '¿Qué información requiere atención?',
       'Puntos detectados automáticamente a partir de los datos cargados.', atencionHtml(atencion), false);
     return out;
   }
@@ -356,7 +356,7 @@
       items.push([glos(top.label)[0], 'Distribución', `${e(b.titulo)}: <b>${e(top.label)}</b> concentra el <b>${pct(top.valor / tot * 100, 0)}</b> del total.`, 'ni-c-entregas']);
     }
     const alertas = atencion.filter(a => a.nivel !== 'info').length;
-    items.push(['circle-alert', 'Atención', alertas ? `<b>${alertas} ${alertas === 1 ? 'punto requiere' : 'puntos requieren'} atención</b> en este periodo.` : 'Sin puntos críticos en este periodo.', 'ni-c-atencion']);
+    if (alertas) items.push(['circle-alert', 'Atención', `<b>${alertas} ${alertas === 1 ? 'punto requiere' : 'puntos requieren'} atención</b> en este periodo.`, 'ni-c-atencion']);
     return `<div class="ni-brief">${items.map(([i, k, t, go]) => `
       <a href="#${go}" class="ni-brief-item" data-ir="${go}">
         <span class="ni-brief-ico">${ic(i)}</span>
