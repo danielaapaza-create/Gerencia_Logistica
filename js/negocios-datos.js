@@ -172,7 +172,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Semitrailer y camión",
           "detalle": "58 semitrailers y 11 camiones · flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/pollo-vivo-semitrailer.jpg"
         },
         "flujo": [
           {
@@ -524,7 +524,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Furgón",
           "detalle": "22 unidades en renting",
-          "imagen": "assets/img/flota/sf-pollo-bebe.jpg",
+          "imagen": "assets/img/flota/pollo-bebe.jpg",
           "gps": 22
         },
         "flujo": [
@@ -859,7 +859,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Tracto + tolva granelera",
           "detalle": "65 unidades: 33 propias y 32 de terceros",
-          "imagen": "assets/img/flota/sf-alimento-balanceado.jpg",
+          "imagen": "assets/img/flota/granelera-alimento.jpg",
           "gps": 65
         },
         "flujo": [
@@ -1219,7 +1219,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "7 unidades · flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/camion-reparto.jpg"
         },
         "flujo": [
           {
@@ -1346,7 +1346,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión, semitrailer y trailer",
           "detalle": "33 camiones, 11 semitrailers y 7 trailers · flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/pollo-vivo-trailer.jpg"
         },
         "flujo": [
           {
@@ -1475,7 +1475,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Furgón",
           "detalle": "6 unidades: 3 propias y 3 en renting",
-          "imagen": ""
+          "imagen": "assets/img/flota/pollo-bebe.jpg"
         },
         "flujo": [
           {
@@ -1733,7 +1733,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Tracto + semitrailer",
           "detalle": "3 camiones y 27 semitrailers (23 propios, 4 terceros); 27 tractos de flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/granelera-alimento.jpg"
         },
         "flujo": [
           {
@@ -1985,7 +1985,7 @@ const negociosIndicadores = {
           "composicion": [],
           "tipo": "Camión",
           "detalle": "1 unidad con GPS (4GFlota)",
-          "imagen": "",
+          "imagen": "assets/img/flota/camion-reparto.jpg",
           "gps": 1
         },
         "flujo": [
