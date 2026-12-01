@@ -57,7 +57,7 @@ const hitosEquipo = [
     fecha: null, categoria: 'operativo', empresa: 'SAN FERNANDO', area: 'Alimento balanceado',
     titulo: 'Sinceramiento de la flota de alimento balanceado',
     descripcion: 'Revisión de las unidades asignadas al despacho de alimento a granjas: tractos y tolvas graneleras, propias y de terceros.',
-    impacto: { valor: '62', etiqueta: 'unidades sinceradas' },
+    impacto: { valor: '65', etiqueta: 'unidades sinceradas' },
     equipo: 'Operaciones · Alimento balanceado', imagen: 'assets/img/negocios/alimento-balanceado.jpg',
     confirmar: true
   }
