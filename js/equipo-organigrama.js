@@ -6,17 +6,22 @@
   const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const ini = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
   const nombreCorto = n => { const p = String(n).split(/\s+/); return p.length > 3 ? p[0] + ' ' + p[p.length - 2] : p.length === 3 ? p[0] + ' ' + p[1] : n; };
-  const peso = c => (/supervisor|coordinador de operaciones/i.test(c) ? 0 : /asistente de operaciones/i.test(c) ? 1 : 2);
+  const peso = c => (/supervisor|coordinador de operaciones/i.test(c) ? 0 : /asistente de operaciones|coordinador/i.test(c) ? 1 : 2);
 
+  // Agrupa por sede (por defecto) o por el campo que indique org.agruparPor (p. ej. 'area').
+  const campo = org => org.agruparPor || 'sede';
+  const nGrupos = (org, n) => n + (campo(org) === 'sede' ? (n === 1 ? ' sede' : ' sedes') : (n === 1 ? ' área' : ' áreas'));
+  const icoGrupo = (org, modal) => campo(org) === 'sede' ? (modal ? 'building-2' : 'map-pin') : 'layers';
+  const detalle = (org, p) => p.cargo + (campo(org) !== 'sede' && org.sedePrincipal && p.sede && p.sede !== org.sedePrincipal ? ' · ' + p.sede : '');
   function porSede(org) {
-    const sedes = [];
+    const k = campo(org), sedes = [];
     org.equipo.forEach(p => {
-      let s = sedes.find(x => x.nombre === p.sede);
-      if (!s) sedes.push(s = { nombre: p.sede, personas: [] });
+      let s = sedes.find(x => x.nombre === p[k]);
+      if (!s) sedes.push(s = { nombre: p[k], personas: [] });
       s.personas.push(p);
     });
     sedes.forEach(s => s.personas.sort((a, b) => peso(a.cargo) - peso(b.cargo) || a.cargo.localeCompare(b.cargo, 'es') || a.nombre.localeCompare(b.nombre, 'es')));
-    return sedes.sort((a, b) => b.personas.length - a.personas.length);
+    return k === 'sede' ? sedes.sort((a, b) => b.personas.length - a.personas.length) : sedes;
   }
 
   // ------------------------------------------------------------ tarjeta que gira
@@ -28,10 +33,10 @@
     const back = document.createElement('div'); back.className = 'pc-back'; back.setAttribute('aria-hidden', 'true'); back.inert = true;
     back.innerHTML =
       '<div class="pc-back-head"><span class="pc-back-ico">' + ico('network') + '</span><div><b>Equipo de ' + h(org.lider.nombre.split(' ')[0]) + '</b>' +
-        '<span>' + org.equipo.length + ' personas · ' + sedes.length + ' sedes</span></div></div>' +
+        '<span>' + org.equipo.length + ' personas · ' + nGrupos(org, sedes.length) + '</span></div></div>' +
       '<div class="pc-back-list">' + sedes.map(s =>
-        '<section><h4>' + ico('map-pin') + h(s.nombre) + ' <em>' + s.personas.length + '</em></h4><ul>' +
-        s.personas.map(p => '<li><span class="pc-av">' + h(ini(p.nombre)) + '</span><span><b>' + h(nombreCorto(p.nombre)) + '</b><small>' + h(p.cargo) + '</small></span></li>').join('') +
+        '<section><h4>' + ico(icoGrupo(org)) + h(s.nombre) + ' <em>' + s.personas.length + '</em></h4><ul>' +
+        s.personas.map(p => '<li><span class="pc-av">' + h(ini(p.nombre)) + '</span><span><b>' + h(nombreCorto(p.nombre)) + '</b><small>' + h(detalle(org, p)) + '</small></span></li>').join('') +
         '</ul></section>').join('') + '</div>' +
       '<div class="pc-back-foot"><button type="button" class="pc-btn pc-ver">' + ico('maximize-2') + 'Ver organigrama</button>' +
         '<button type="button" class="pc-btn pc-volver" aria-label="Volver a la foto">' + ico('rotate-ccw') + 'Volver</button></div>';
@@ -76,12 +81,12 @@
     }
     modal.querySelector('.og-cuerpo').innerHTML =
       '<p class="og-kicker">Organigrama</p><h3 id="ogTitulo">Equipo de ' + h(org.lider.nombre) + '</h3>' +
-      '<p class="og-sub">' + org.equipo.length + ' personas reportan directamente · ' + sedes.length + ' sedes' + (org.fuente ? ' · Fuente: ' + h(org.fuente) : '') + '</p>' +
+      '<p class="og-sub">' + org.equipo.length + ' personas reportan directamente · ' + nGrupos(org, sedes.length) + (org.sedePrincipal ? ' · ' + h(org.sedePrincipal) : '') + (org.fuente ? ' · Fuente: ' + h(org.fuente) : '') + '</p>' +
       '<div class="og-arbol">' +
         '<div class="og-lider"><span class="og-av lg">' + h(ini(org.lider.nombre)) + '</span><div><b>' + h(org.lider.nombre) + '</b><small>' + h(org.lider.cargo) + '</small><small>' + h(org.lider.area || '') + '</small></div></div>' +
         '<div class="og-ramas">' + sedes.map(s =>
-          '<section class="og-rama"><h4>' + ico('building-2') + h(s.nombre) + '<em>' + s.personas.length + '</em></h4><ul>' +
-          s.personas.map(p => '<li class="' + (peso(p.cargo) === 0 ? 'sup' : '') + '"><span class="og-av">' + h(ini(p.nombre)) + '</span><span><b>' + h(p.nombre) + '</b><small>' + h(p.cargo) + '</small></span></li>').join('') +
+          '<section class="og-rama"><h4>' + ico(icoGrupo(org, true)) + h(s.nombre) + '<em>' + s.personas.length + '</em></h4><ul>' +
+          s.personas.map(p => '<li class="' + (peso(p.cargo) === 0 ? 'sup' : '') + '"><span class="og-av">' + h(ini(p.nombre)) + '</span><span><b>' + h(p.nombre) + '</b><small>' + h(detalle(org, p)) + '</small></span></li>').join('') +
           '</ul></section>').join('') + '</div>' +
       '</div>';
     modal.hidden = false; document.body.style.overflow = 'hidden';

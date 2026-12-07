@@ -38,5 +38,31 @@ const organigramas = {
       { nombre: 'Frank Jose Espinoza Quillama',   cargo: 'Coordinador de Flota',                  sede: 'Planta Incubación · Mala' },
       { nombre: 'Segundo Jesus Paredes Cruz',     cargo: 'Coordinador de Flota',                  sede: 'Planta Incubación · Mala' }
     ]
+  },
+  'luis-segovia': {
+    lider: { nombre: 'Luis Efrain Segovia Vasquez', cargo: 'Líder de Operaciones Logísticas', area: 'Gerencia de Logística' },
+    fuente: 'Microsoft Teams · diciembre 2026',
+    agruparPor: 'area',            // casi todo el equipo está en una sede: se agrupa por función
+    sedePrincipal: 'C.D Aucallama',
+    equipo: [
+      { nombre: 'Cecilio Vargas Espinoza',          cargo: 'Supervisor de Operaciones Logísticas', area: 'Supervisión', sede: 'C.D Aucallama' },
+      { nombre: 'Ricardo Jesus Huaman Quispe',      cargo: 'Supervisor de Información Logística',  area: 'Supervisión', sede: 'C.D Aucallama' },
+      { nombre: 'Benji Omar Morales Muñoz',         cargo: 'Coordinador de Despacho',              area: 'Despacho',    sede: 'C.D Aucallama' },
+      { nombre: 'Jhonatan Miguel Rengifo Fernandez', cargo: 'Coordinador de Despacho',             area: 'Despacho',    sede: 'C.D Aucallama' },
+      { nombre: 'Eduardo Ivan Torres Palomino',     cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Elee Castillo Palomino',           cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Jhonathan Adan Soplopuco Añi',     cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Jose Eladio Ramos Yarleque',       cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Juan Carlos Llanos Castilla',      cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Julio Cesar Cuadros Arias',        cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Modesto Añanca Cahuana',           cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Roberto Carlos Aldaz Abarca',      cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Aucallama' },
+      { nombre: 'Graciela Isabel Roman Rejas',      cargo: 'Asistente de Almacén 3',               area: 'Almacén',     sede: 'C.D Pisco' },
+      { nombre: 'Jhonatan Flores Pedroza',          cargo: 'Operador de Balanza 1',                area: 'Balanza',     sede: 'C.D Aucallama' },
+      { nombre: 'Julio Javier Meza Montalvo',       cargo: 'Operador de Balanza 1',                area: 'Balanza',     sede: 'C.D Aucallama' },
+      { nombre: 'Luis Augusto Izanotegui Inga',     cargo: 'Operador de Balanza 1',                area: 'Balanza',     sede: 'C.D Aucallama' },
+      { nombre: 'Nilton Eduardo Rodriguez Miranda', cargo: 'Operador de Balanza 1',                area: 'Balanza',     sede: 'C.D Aucallama' },
+      { nombre: 'Juan Manuel Castro Acaro',         cargo: 'Controlador de Seguridad',             area: 'Seguridad',   sede: 'C.D Aucallama' }
+    ]
   }
 };
