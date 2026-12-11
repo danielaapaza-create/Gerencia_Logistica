@@ -686,7 +686,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "17 unidades · flota tercera",
-          "imagen": "",
+          "imagen": "assets/img/flota/huevo-incubable.jpg",
           "gps": 17
         },
         "flujo": [
@@ -1605,7 +1605,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "3 unidades · flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/huevo-incubable.jpg"
         },
         "flujo": [
           {
