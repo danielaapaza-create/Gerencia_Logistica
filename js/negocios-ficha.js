@@ -101,6 +101,9 @@
     { id: 'destino', icono: 'flag', nombre: 'Destino', desc: 'Clientes, granjas o almacenes que reciben el producto.' }
   ];
 
+  /* Alertas (capítulo "Atención"): poner en true para volver a mostrarlas. */
+  const MOSTRAR_ALERTAS = false;
+
   const listaEmpresas = () => Object.keys(DATA.empresas);
   let empresaActual = listaEmpresas()[0], negocioActual = null, ultimoFoco = null;
 
@@ -331,7 +334,7 @@
     const bloques = d.bloques || [];
     const porCap = cap => bloques.filter(b => (b.capitulo || ({ split: 'entregas', ranking: 'canales', stats: 'resultados' })[b.tipo]) === cap);
     const entregas = porCap('entregas'), canales = porCap('canales'), resultados = porCap('resultados');
-    const atencion = puntosAtencion(d);
+    const atencion = MOSTRAR_ALERTAS ? puntosAtencion(d) : [];
     const out = [];
     let n = 0;
     const cap = (id, icono, nav, pregunta, lead, cuerpo, numerado = true) => {
