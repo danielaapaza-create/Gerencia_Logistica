@@ -859,7 +859,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Tracto + tolva granelera",
           "detalle": "65 unidades: 33 propias y 32 de terceros",
-          "imagen": "assets/img/flota/granelera-alimento.jpg",
+          "imagen": "assets/img/flota/sf-alimento-lurin.jpg",
           "gps": 65
         },
         "flujo": [
