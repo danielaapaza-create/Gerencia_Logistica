@@ -557,40 +557,35 @@
     const f = d.flota, v = kp('viajes'), km = kp('km');
     const tot = f.unidades || 1;
     const comp = composicion(f).map((c, i) => ({ ...c, i, pc: c.valor / tot * 100, g: glos(c.label) }));
-    const escala = tot > 72 ? Math.ceil(tot / 60) : 1;
-    const trucks = comp.map(c => Array.from({ length: Math.round(c.valor / escala) }, () => `<i class="c${c.i}">${ic('truck')}</i>`).join('')).join('');
-    const C = 2 * Math.PI * 42;
     const hayGps = f.gps != null;
-    const gps = hayGps ? Math.round(f.gps / tot * 100) : 0;
-    return `<div class="ni-res">
-      <article class="ni-card ni-fleet">
-        <div class="ni-card-head"><div><h5>${nf(f.unidades)} ${f.unidades === 1 ? 'unidad asignada' : 'unidades asignadas'}</h5><p>${f.detalle ? e(f.detalle) : f.tipo ? `Tipo principal: <b>${e(f.tipo)}</b>` : ''}</p></div>
-          <span class="ni-legend">${comp.map(c => `<i class="sw c${c.i}"></i>${term(e(c.label), c.g[1])}`).join(' ')}</span></div>
-        <div class="ni-trucks" role="img" aria-label="${e(comp.map(c => c.valor + ' ' + c.label).join(', '))}">${trucks}</div>
-        ${escala > 1 ? `<p class="ni-note">${ic('info')} Cada camión representa ${escala} unidades.</p>` : ''}
-        <div class="ni-stack" aria-hidden="true">
-          ${comp.map(c => `<i class="c${c.i}" style="--w:${c.pc}%" tabindex="0" data-tip-title="${e(c.label)}" data-tip="${e(nf(c.valor) + ' unidades · ' + pct(c.pc))}"></i>`).join('')}
-        </div>
-        <div class="ni-stack-legend">
-          ${comp.map(c => `<div><span class="sw c${c.i}"></span><b>${nf(c.valor)}</b><small>${e(c.label)} · ${pct(c.pc, 0)}</small></div>`).join('')}
-        </div>
-      </article>
-      <article class="ni-card ni-gps">
-        <div class="ni-card-head"><div><h5>Cobertura de monitoreo</h5><p>${term('GPS / Segurtrack', TERM.gps)}</p></div></div>
-        ${hayGps ? `<div class="ni-ring">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="bg"/><circle cx="50" cy="50" r="42" class="fg" style="--dash:${C * gps / 100} ${C}"/></svg>
-          <div><strong>${gps}%</strong><small>con GPS</small></div>
-        </div>
-        <p class="ni-ring-txt"><b>${nf(f.gps)} de ${nf(f.unidades)}</b> unidades monitoreadas en tiempo real.</p>`
-        : `<div class="ni-gps-empty">${ic('satellite')}<b>Dato pendiente</b><small>La red logística no indica cuántas unidades tienen GPS.</small></div>`}
-      </article>
-      <article class="ni-card ni-photo">
+    // Viajes y km se muestran al año; si el dato es un promedio mensual se anualiza (× 12).
+    const anual = k => {
+      if (!k) return null;
+      const mes = /mensual/i.test(k.nota || '');
+      const anio = ((k.nota || '').match(/20\d\d/) || [])[0];
+      return { valor: mes ? k.valor * 12 : k.valor, est: mes, sub: mes ? `Promedio mensual${anio ? ' ' + anio : ''} × 12` : (k.nota || ''), ref: mes ? `Promedio mensual${anio ? ' ' + anio : ''} (${nf(k.valor)}) × 12.` : (k.nota || '') };
+    };
+    const va = anual(v), ka = anual(km);
+    const tile = (icono, etiqueta, dato, sub, tipT, tip) => `<div class="ni-rs-tile${dato == null ? ' pend' : ''}"${tip ? ` tabindex="0" data-tip-title="${e(tipT)}" data-tip="${e(tip)}"` : ''}>
+        <span class="ni-rs-ico">${ic(icono)}</span>
+        <div><small>${etiqueta}</small><strong>${dato == null ? 'Pendiente' : dato}</strong>${sub ? `<span>${sub}</span>` : ''}</div>
+      </div>`;
+    return `<div class="ni-res2">
+      <article class="ni-card ni-photo ni-rs-photo">
         ${f.imagen ? `<img src="${e(f.imagen)}" alt="Flota de ${e(f.tipo || 'transporte')}">` : `<div class="ni-photo-empty">${ic('image')}<b>Foto de flota</b><small>${f.tipo ? e(f.tipo) + ' · ' : ''}pendiente</small></div>`}
+        ${f.tipo ? `<span class="ni-rs-tipo">${ic('truck')}${e(f.tipo)}</span>` : ''}
       </article>
-      ${v && km ? `<article class="ni-card ni-derived">
-        <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Kilómetros recorridos ÷ viajes realizados.">${ic('route')}<div><small>RECORRIDO PROMEDIO POR VIAJE</small><strong>${nf(km.valor / v.valor)} <span>km</span></strong></div><em>Cálculo</em></div>
-        <div class="ni-derived-item" tabindex="0" data-tip-title="Cálculo" data-tip="Viajes realizados ÷ unidades asignadas.">${ic('truck')}<div><small>VIAJES POR UNIDAD${/mensual/i.test(v.nota || '') ? ' AL MES' : ''}</small><strong>${nf(v.valor / tot)} <span>viajes</span></strong></div><em>Cálculo</em></div>
-      </article>` : ''}
+      <div class="ni-rs-stats">
+        <div class="ni-rs-tile ni-rs-main">
+          <span class="ni-rs-ico">${ic('truck')}</span>
+          <div><small>UNIDADES ASIGNADAS</small><strong>${nf(f.unidades)}</strong>
+            <span class="ni-rs-comp">${comp.map(c => `<em>${term(`${nf(c.valor)} ${e(c.label)}`, c.g[1])}</em>`).join('')}</span>
+            ${hayGps ? `<span class="ni-rs-gps">${ic('satellite')}${nf(f.gps)} de ${nf(f.unidades)} con GPS / Segurtrack (${Math.round(f.gps / tot * 100)}%)</span>` : ''}
+          </div>
+        </div>
+        ${tile('route', 'VIAJES AL AÑO', va ? nf(va.valor) : null, va ? e(va.sub) : 'Sin dato de viajes', 'Viajes al año', va ? va.ref : '')}
+        ${tile('map-pin', 'KILÓMETROS AL AÑO', ka ? corto(ka.valor) : null, ka ? (e(ka.sub) + (va ? ` · ${nf(ka.valor / va.valor)} km por viaje` : '')) : 'Sin dato de kilómetros', 'Kilómetros al año', ka ? ka.ref + (va ? ' Km por viaje = km ÷ viajes.' : '') : '')}
+      </div>
     </div>`;
   }
 

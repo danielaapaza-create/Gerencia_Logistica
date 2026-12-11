@@ -1038,7 +1038,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Volquete / granelero",
           "detalle": "150 unidades · flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/tolva-macroinsumos.jpg"
         },
         "flujo": [
           {
@@ -1858,7 +1858,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Volquete / granelero",
           "detalle": "18 unidades · flota tercera",
-          "imagen": ""
+          "imagen": "assets/img/flota/tolva-macroinsumos.jpg"
         },
         "flujo": [
           {

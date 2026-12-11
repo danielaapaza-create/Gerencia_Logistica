@@ -411,3 +411,22 @@
   .ni-flow-fork{display:block;padding:0 0 18px 70px;position:relative}
   .ni-fork-head{justify-content:flex-start;margin:0 0 8px;border:0;padding:0;height:auto}
 }
+
+/* 02 Recursos: foto + unidades + viajes y km al año */
+.ni-res2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.ni-rs-photo{position:relative;min-height:330px}
+.ni-rs-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ni-rs-tipo{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(5,47,102,.88);color:#fff;font-size:11px;font-weight:800}
+.ni-rs-tipo .lx-ico{font-size:14px}
+.ni-rs-stats{display:grid;grid-template-rows:auto 1fr 1fr;gap:12px}
+.ni-rs-tile{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--ni-r);background:#fff;border:1px solid var(--line)}
+.ni-rs-ico{flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eaf2fb;color:var(--navy);font-size:20px}
+.ni-rs-tile small{display:block;font-size:9.5px;font-weight:900;letter-spacing:1px;color:var(--ni-text3,#7b8ea2)}
+.ni-rs-tile strong{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--navy);margin:3px 0 2px;font-variant-numeric:tabular-nums}
+.ni-rs-tile>div>span{display:block;font-size:11px;color:var(--ni-text2)}
+.ni-rs-main strong{font-size:40px}
+.ni-rs-comp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ni-rs-comp em{font-style:normal;font-size:11px;font-weight:700;color:var(--navy);background:var(--ni-soft);border-radius:999px;padding:4px 10px}
+.ni-rs-gps{display:flex!important;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;color:#18794e!important}
+.ni-rs-tile.pend strong{font-size:18px;color:#9aa9b8}
+@media (max-width:900px){ .ni-res2{grid-template-columns:1fr} .ni-rs-photo{min-height:220px} }
