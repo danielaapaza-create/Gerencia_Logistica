@@ -176,24 +176,28 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "warehouse",
             "nombre": "Granjas de engorde",
             "desc": "Granjas Norte, Centro y Sur donde se cría el pollo.",
             "dato": "Norte 77% · Centro 12% · Sur 12%"
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera de semitrailers y camiones.",
             "dato": "69 unidades"
           },
           {
+            "orden": 3,
             "icono": "store",
             "nombre": "Clientes",
             "desc": "Venta de pollo vivo a clientes de Lima, Sur y Provincia.",
             "dato": "65% del volumen"
           },
           {
+            "orden": 4,
             "icono": "factory",
             "nombre": "Plantas de beneficio",
             "desc": "Centros de beneficio avícola (CBA) Huaral y Chincha.",
@@ -259,24 +263,28 @@ const negociosIndicadores = {
         ],
         "flujo": [
           {
+            "orden": 1,
             "icono": "warehouse",
             "nombre": "Granjas reproductoras",
             "desc": "GR Cerdos.",
             "dato": "70 cerdos a engorde"
           },
           {
+            "orden": 2,
             "icono": "warehouse",
             "nombre": "Granjas de engorde",
             "desc": "Granjas de engorde de cerdo.",
             "dato": "903 t de alimento/mes"
           },
           {
+            "orden": 3,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Traslado de cerdos vivos.",
             "dato": ""
           },
           {
+            "orden": 4,
             "icono": "factory",
             "nombre": "Camal Chorrillos",
             "desc": "Destino de los cerdos para beneficio.",
@@ -351,30 +359,35 @@ const negociosIndicadores = {
         ],
         "flujo": [
           {
+            "orden": 1,
             "icono": "map-pin",
             "nombre": "Importación",
             "desc": "Ingreso de pavos reproductores.",
             "dato": "37K pavos reproductores"
           },
           {
+            "orden": 2,
             "icono": "warehouse",
             "nombre": "GR Pavo Cañete",
             "desc": "Granja reproductora de pavo.",
             "dato": "4.5M huevos · 315 t"
           },
           {
+            "orden": 3,
             "icono": "factory",
             "nombre": "PI Chorrillos",
             "desc": "Planta de incubación de pavo.",
             "dato": "276K pavitos"
           },
           {
+            "orden": 4,
             "icono": "warehouse",
             "nombre": "Granjas de engorde",
             "desc": "Crianza del pavo.",
             "dato": "169K pavitos"
           },
           {
+            "orden": 5,
             "icono": "flag",
             "nombre": "Planta de beneficio",
             "desc": "Destino del pavo vivo.",
@@ -529,24 +542,28 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "factory",
             "nombre": "Plantas de incubación",
             "desc": "P.I Norte, P.I Tercera y P.I Sur.",
             "dato": "36% · 35% · 29%"
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota en renting.",
             "dato": "22 unidades"
           },
           {
+            "orden": 3,
             "icono": "warehouse",
             "nombre": "Granjas de engorde",
             "desc": "Zonas Norte, Centro y Sur.",
             "dato": "98.8% del volumen"
           },
           {
+            "orden": 4,
             "icono": "store",
             "nombre": "Venta",
             "desc": "Venta de pollo bebé.",
@@ -674,18 +691,21 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "warehouse",
             "nombre": "Granjas reproductoras",
             "desc": "GR Norte y GR Sur.",
             "dato": "60% · 40%"
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
             "dato": "17 unidades"
           },
           {
+            "orden": 3,
             "icono": "factory",
             "nombre": "Plantas de incubación",
             "desc": "P.I Norte y P.I Sur.",
@@ -864,30 +884,35 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "map-pin",
             "nombre": "Puertos y almacén",
             "desc": "Llegan los macroinsumos.",
             "dato": ""
           },
           {
+            "orden": 2,
             "icono": "factory",
             "nombre": "Plantas de alimento",
             "desc": "Plantas Chancay y Lurín.",
             "dato": "59% · 41%"
           },
           {
+            "orden": 3,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Tractos con tolva granelera, propios y de terceros.",
             "dato": "65 unidades"
           },
           {
+            "orden": 4,
             "icono": "warehouse",
             "nombre": "Granjas",
             "desc": "Pollo, pavo, cerdo y ponedora.",
             "dato": "98.9% del volumen"
           },
           {
+            "orden": 5,
             "icono": "store",
             "nombre": "Venta de alimento",
             "desc": "Venta AABB a terceros.",
@@ -1017,24 +1042,35 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "map-pin",
             "nombre": "Puerto Callao / proveedor local",
             "desc": "Ingreso de macroinsumos.",
             "dato": "95% · 5%"
           },
           {
-            "icono": "warehouse",
-            "nombre": "Almacén tercero",
-            "desc": "Parte del volumen se almacena antes de ir a planta.",
-            "dato": "17% del volumen"
-          },
-          {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
             "dato": "150 unidades"
           },
           {
+            "orden": 3,
+            "icono": "arrow-right",
+            "nombre": "Directo a planta",
+            "desc": "Del puerto a la planta, sin almacenaje intermedio.",
+            "dato": "83% del volumen"
+          },
+          {
+            "orden": 3,
+            "icono": "warehouse",
+            "nombre": "Almacén tercero",
+            "desc": "Se almacena y luego se traslada a planta.",
+            "dato": "17% del volumen"
+          },
+          {
+            "orden": 4,
             "icono": "factory",
             "nombre": "Plantas de alimento",
             "desc": "Plantas Chancay y Lurín.",
@@ -1220,27 +1256,7 @@ const negociosIndicadores = {
           "tipo": "Camión",
           "detalle": "7 unidades · flota tercera",
           "imagen": "assets/img/flota/camion-reparto.jpg"
-        },
-        "flujo": [
-          {
-            "icono": "warehouse",
-            "nombre": "Almacén central",
-            "desc": "Recepción y almacenamiento de materiales e insumos.",
-            "dato": ""
-          },
-          {
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "7 unidades · 666 viajes"
-          },
-          {
-            "icono": "flag",
-            "nombre": "Destinos",
-            "desc": "Granjas, plantas, almacenes y CDs.",
-            "dato": "21 destinos"
-          }
-        ]
+        }
       }
     },
     "CHIMU": {
@@ -1350,24 +1366,21 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
-            "icono": "warehouse",
-            "nombre": "Ruedas de engorde",
-            "desc": "Rueda Norte, Centro y Sur.",
-            "dato": "33% · 44% · 23%"
-          },
-          {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
             "dato": "51 unidades"
           },
           {
+            "orden": 3,
             "icono": "store",
             "nombre": "Clientes",
             "desc": "Venta de pollo vivo.",
             "dato": "76% del volumen"
           },
           {
+            "orden": 4,
             "icono": "factory",
             "nombre": "CBA Trujillo",
             "desc": "Centro de beneficio avícola.",
@@ -1479,18 +1492,21 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "factory",
             "nombre": "Plantas de incubación",
             "desc": "PI Trujillo y PI Chiclayo.",
             "dato": "98% · 2%"
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Renting y flota propia.",
             "dato": "6 unidades"
           },
           {
+            "orden": 3,
             "icono": "warehouse",
             "nombre": "Ruedas de engorde",
             "desc": "Rueda Norte, Sur y Centro.",
@@ -1593,18 +1609,21 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "warehouse",
             "nombre": "Granjas reproductoras",
             "desc": "GR Sausal y GR Mocan.",
             "dato": "91% · 9%"
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
             "dato": "3 unidades"
           },
           {
+            "orden": 3,
             "icono": "factory",
             "nombre": "Plantas de incubación",
             "desc": "PI Trujillo y PI Chiclayo.",
@@ -1737,24 +1756,28 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "map-pin",
             "nombre": "Puertos y almacén tercero",
             "desc": "Paita y Salaverry.",
             "dato": ""
           },
           {
+            "orden": 2,
             "icono": "factory",
             "nombre": "Molinos",
             "desc": "Milagro, Trujillo y Sullana.",
             "dato": "19% · 49% · 32%"
           },
           {
+            "orden": 3,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Camiones y semitrailers.",
             "dato": "30 unidades"
           },
           {
+            "orden": 4,
             "icono": "warehouse",
             "nombre": "Granjas",
             "desc": "Ruedas de engorde y granjas reproductoras.",
@@ -1839,24 +1862,63 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "map-pin",
             "nombre": "Puertos",
             "desc": "Paita y Salaverry.",
             "dato": "42% · 58%"
           },
           {
-            "icono": "warehouse",
-            "nombre": "Almacén tercero",
-            "desc": "Almacenamiento antes de molino.",
-            "dato": ""
+            "orden": 1,
+            "icono": "map-pin",
+            "nombre": "Puertos",
+            "desc": "Paita y Salaverry.",
+            "dato": "42% · 58%"
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
             "dato": "18 unidades"
           },
           {
+            "orden": 2,
+            "icono": "warehouse",
+            "nombre": "Almacén tercero",
+            "desc": "Almacenamiento antes de molino.",
+            "dato": ""
+          },
+          {
+            "orden": 3,
+            "icono": "arrow-right",
+            "nombre": "Directo a molino",
+            "desc": "Del puerto al molino, sin almacenaje intermedio.",
+            "dato": ""
+          },
+          {
+            "orden": 3,
+            "icono": "warehouse",
+            "nombre": "Almacén tercero",
+            "desc": "Se almacena y luego se traslada al molino.",
+            "dato": ""
+          },
+          {
+            "orden": 3,
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "18 unidades"
+          },
+          {
+            "orden": 4,
+            "icono": "factory",
+            "nombre": "Molinos",
+            "desc": "Milagro, Trujillo y Sullana.",
+            "dato": ""
+          },
+          {
+            "orden": 4,
             "icono": "factory",
             "nombre": "Molinos",
             "desc": "Milagro, Trujillo y Sullana.",
@@ -1990,18 +2052,21 @@ const negociosIndicadores = {
         },
         "flujo": [
           {
+            "orden": 1,
             "icono": "warehouse",
             "nombre": "Almacén central",
             "desc": "Recepción y almacenamiento.",
             "dato": ""
           },
           {
+            "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "1 unidad con GPS (4GFlota).",
             "dato": "1 unidad · 170 viajes"
           },
           {
+            "orden": 3,
             "icono": "flag",
             "nombre": "Destinos",
             "desc": "Ruedas, plantas, molinos y granjas.",

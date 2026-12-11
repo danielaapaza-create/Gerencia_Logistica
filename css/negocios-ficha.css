@@ -391,3 +391,23 @@
 /* Empresa de la ficha (fija, se elige en la sección) */
 .ni-emp-chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#fff;color:var(--navy);font-size:9px;font-weight:950;letter-spacing:.9px}
 .ni-emp-chip.chimu{color:var(--red)}
+
+/* Flujo con caminos alternativos (p. ej. Macroinsumos: directo a planta o almacén tercero) */
+.ni-flow-fork{padding:0 6px}
+.ni-fork-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;height:30px;margin:13px auto 19px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid #d3e2f1;color:var(--navy);font-size:10px;font-weight:800}
+.ni-fork-head i{font-style:normal;font-size:8px;font-weight:950;background:var(--red);color:#fff;border-radius:999px;padding:3px 5px}
+.ni-fork-head .lx-ico{font-size:16px}
+.ni-fork-opts{display:grid;gap:6px;text-align:left}
+.ni-fork-opt{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:var(--ni-soft);border:1px solid #dbe6f1}
+.ni-fork-ico{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eaf2fb;color:var(--navy);font-size:16px;border:1px solid #d3e2f1}
+.ni-fork-opt b{display:block;font-size:12px;color:var(--navy);margin-bottom:2px}
+.ni-fork-opt p{margin:0;font-size:10px;line-height:1.4;color:var(--ni-text2)}
+.ni-fork-opt em{display:inline-block;margin-top:6px;font-style:normal;font-size:9.5px;font-weight:800;color:var(--navy);background:#fff;border-radius:999px;padding:3px 8px}
+.ni-fork-o{justify-self:center;font-size:10px;font-weight:900;letter-spacing:.5px;color:var(--red);text-transform:uppercase}
+.ni-flow-fork:not(:last-child):after{top:27px}
+.ni-flow-fork:not(:last-child):before{top:23px}
+@media (max-width:900px){
+  .ni-flow{grid-template-columns:1fr!important}
+  .ni-flow-fork{display:block;padding:0 0 18px 70px;position:relative}
+  .ni-fork-head{justify-content:flex-start;margin:0 0 8px;border:0;padding:0;height:auto}
+}

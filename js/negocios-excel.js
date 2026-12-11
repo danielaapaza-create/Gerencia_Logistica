@@ -186,7 +186,7 @@
 
     tabla(hojas, 'Flujo', 'Empresa').sort(porOrden).forEach(r => {
       const d = de(r, 'Flujo'); if (!d) return;
-      (d.flujo = d.flujo || []).push({ icono: limpio(r['Ícono']) || 'map-pin', nombre: limpio(r.Etapa), desc: limpio(r['Descripción']), dato: limpio(r.Dato) });
+      (d.flujo = d.flujo || []).push({ orden: Number(r.Orden) || null, icono: limpio(r['Ícono']) || 'map-pin', nombre: limpio(r.Etapa), desc: limpio(r['Descripción']), dato: limpio(r.Dato) });
     });
     tabla(hojas, 'Pendientes', 'Empresa').forEach(r => {
       const d = de(r, 'Pendientes'); if (!d) return;

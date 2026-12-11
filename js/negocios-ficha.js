@@ -422,15 +422,28 @@
       destino: canales[0] ? `${canales[0].partes.length} canales de venta` : ''
     };
     const pasos = d.flujo || FLUJO_BASE;
-    return `<div class="ni-flow" role="list">
-      ${pasos.map((p, i) => `<div class="ni-flow-step" role="listitem">
-          <div class="ni-flow-node"><span>${ic(p.icono || 'map-pin')}</span><i>${String(i + 1).padStart(2, '0')}</i></div>
-          <b>${e(p.nombre)}</b>
-          <p>${e(p.desc)}</p>
-          ${(p.dato || ind[p.id]) ? `<em>${e(p.dato || ind[p.id])}</em>` : ''}
+    // Pasos con el mismo "orden" son caminos alternativos (la carga va por uno u otro).
+    const grupos = [];
+    pasos.forEach(p => {
+      const ult = grupos[grupos.length - 1];
+      if (ult && p.orden != null && ult[0].orden === p.orden) ult.push(p); else grupos.push([p]);
+    });
+    const dato = p => (p.dato || ind[p.id]) ? `<em>${e(p.dato || ind[p.id])}</em>` : '';
+    return `<div class="ni-flow" role="list" style="grid-template-columns:repeat(${grupos.length},minmax(0,1fr))">
+      ${grupos.map((g, i) => g.length === 1 ? `<div class="ni-flow-step" role="listitem">
+          <div class="ni-flow-node"><span>${ic(g[0].icono || 'map-pin')}</span><i>${String(i + 1).padStart(2, '0')}</i></div>
+          <b>${e(g[0].nombre)}</b>
+          <p>${e(g[0].desc)}</p>
+          ${dato(g[0])}
+        </div>` : `<div class="ni-flow-step ni-flow-fork" role="listitem" aria-label="Etapa ${i + 1}: ${g.length} caminos posibles">
+          <div class="ni-fork-head"><i>${String(i + 1).padStart(2, '0')}</i>${ic('workflow')}<span>La carga sigue uno de ${g.length} caminos</span></div>
+          <div class="ni-fork-opts">${g.map((p, j) => `${j ? '<span class="ni-fork-o" aria-hidden="true">o</span>' : ''}<div class="ni-fork-opt">
+              <span class="ni-fork-ico">${ic(p.icono || 'map-pin')}</span>
+              <div><b>${e(p.nombre)}</b><p>${e(p.desc)}</p>${dato(p)}</div>
+            </div>`).join('')}</div>
         </div>`).join('')}
     </div>
-    <p class="ni-note">${ic('info')} ${d.flujo ? 'Etapas tomadas del diagrama de red logística.' : 'Flujo conceptual: resume las etapas generales y puede adaptarse a cada negocio.'}</p>`;
+    <p class="ni-note">${ic('info')} ${d.flujo ? (d.flujo.some((p, k, a) => k && p.orden != null && p.orden === a[k - 1].orden) ? 'Etapas del diagrama de red logística. Donde el flujo se divide, la carga sigue solo uno de los caminos.' : 'Etapas tomadas del diagrama de red logística.') : 'Flujo conceptual: resume las etapas generales y puede adaptarse a cada negocio.'}</p>`;
   }
 
   /* ---------- 01 Volumen ---------- */
