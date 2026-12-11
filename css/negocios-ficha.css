@@ -374,3 +374,20 @@
 .ni-rank li.otros .name{color:var(--ni-text2);font-style:italic}
 .ni-rank li.otros .bar i{background:#b3c3d3}
 .business.ni-cargando{cursor:progress}
+
+/* Filtro de empresa sobre "Nuestros negocios" */
+#negocios .business[hidden]{display:none!important}
+.ni-filtro-emp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.ni-filtro-lbl{font-size:12px;font-weight:800;letter-spacing:.4px;color:#5e7287;text-transform:uppercase}
+.ni-filtro-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#eaf0f7;border:1px solid #d5e0eb}
+.ni-filtro-seg button{border:0;cursor:pointer;border-radius:999px;padding:9px 18px;background:transparent;color:#3c5269;font:inherit;font-size:13px;font-weight:800;transition:background .18s,color .18s,box-shadow .18s}
+.ni-filtro-seg button:hover{color:#052f66}
+.ni-filtro-seg button[aria-checked="true"]{background:#052f66;color:#fff;box-shadow:0 2px 6px rgba(5,47,102,.25)}
+.ni-filtro-seg button.chimu[aria-checked="true"]{background:#e30613}
+.ni-filtro-seg button:focus-visible{outline:2px solid #0758a8;outline-offset:2px}
+.ni-filtro-n{font-size:13px;color:#5e7287}
+@media (min-width:1001px){ #negocios .business-grid.ni-grid-6{grid-template-columns:repeat(3,1fr)!important} }
+@media (max-width:640px){ .ni-filtro-seg{display:flex;width:100%} .ni-filtro-seg button{flex:1} .ni-filtro-n{width:100%} }
+/* Empresa de la ficha (fija, se elige en la sección) */
+.ni-emp-chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#fff;color:var(--navy);font-size:9px;font-weight:950;letter-spacing:.9px}
+.ni-emp-chip.chimu{color:var(--red)}

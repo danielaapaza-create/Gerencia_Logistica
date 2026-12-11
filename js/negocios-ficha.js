@@ -116,6 +116,44 @@
   const box = modal.querySelector('.ni-box');
   const tip = modal.querySelector('.ni-tip');
 
+  /* ---------------- filtro de empresa (nivel sección) ---------------- */
+  try { const g = localStorage.getItem('logix-empresa'); if (g && DATA.empresas[g]) empresaActual = g; } catch (_) {}
+  const grid = document.querySelector('#negocios .business-grid');
+  const filtro = document.createElement('div');
+  filtro.className = 'ni-filtro-emp';
+  grid.parentNode.insertBefore(filtro, grid);
+  const nombreEmp = em => ({ 'SAN FERNANDO': 'San Fernando', 'CHIMU': 'Chimu' })[em] || em;
+  const aplica = (em, nombre) => { const r = (DATA.empresas[em] || {})[nombre]; return !(r && r.noAplica); };
+  const visibles = () => cards.filter(c => !c.hidden);
+  function pintarFiltro() {
+    filtro.innerHTML = `<span class="ni-filtro-lbl">Empresa</span>
+      <div class="ni-filtro-seg" role="radiogroup" aria-label="Filtrar negocios por empresa">
+        ${listaEmpresas().map(em => `<button type="button" role="radio" aria-checked="${em === empresaActual}" class="${em === 'CHIMU' ? 'chimu' : 'sf'}" data-emp="${e(em)}">${e(nombreEmp(em))}</button>`).join('')}
+      </div>
+      <span class="ni-filtro-n" aria-live="polite"></span>`;
+    filtro.querySelectorAll('[data-emp]').forEach(b => b.onclick = () => elegirEmpresa(b.dataset.emp));
+    filtro.querySelector('.ni-filtro-seg').addEventListener('keydown', ev => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+      const ems = listaEmpresas(), i = ems.indexOf(empresaActual);
+      elegirEmpresa(ems[(i + (ev.key === 'ArrowRight' ? 1 : -1) + ems.length) % ems.length]);
+      filtro.querySelector('[aria-checked="true"]')?.focus();
+    });
+  }
+  function aplicarFiltro() {
+    cards.forEach(c => { c.hidden = !aplica(empresaActual, c.querySelector('h3')?.textContent.trim()); });
+    const n = visibles().length;
+    grid.classList.toggle('ni-grid-6', n <= 6);
+    grid.dataset.empresa = empresaActual;
+    const lbl = filtro.querySelector('.ni-filtro-n'); if (lbl) lbl.textContent = n + ' negocios en la red de ' + nombreEmp(empresaActual);
+  }
+  function elegirEmpresa(em) {
+    empresaActual = em;
+    try { localStorage.setItem('logix-empresa', em); } catch (_) {}
+    pintarFiltro(); aplicarFiltro();
+  }
+  pintarFiltro(); aplicarFiltro();
+  if (cargaExcel) cargaExcel.then(() => { if (!DATA.empresas[empresaActual]) empresaActual = listaEmpresas()[0]; pintarFiltro(); aplicarFiltro(); });
+
   /* ---------------- tarjetas ---------------- */
   cards.forEach(card => {
     const nombre = card.querySelector('h3')?.textContent.trim();
@@ -169,7 +207,8 @@
     const d = raw && !raw.noAplica ? raw : null;
     const noAplica = raw && raw.noAplica;
     const fuente = (DATA.fuentes || {})[empresaActual];
-    const idx = cards.indexOf(card);
+    const lista = visibles().length ? visibles() : cards;
+    const idx = Math.max(0, lista.indexOf(card));
     const caps = d ? capitulos(d) : [];
     const ejemplo = DATA.ejemplo && d;
 
@@ -178,9 +217,7 @@
         <div class="ni-head-bar">
           <span class="ni-crumb">NUESTROS NEGOCIOS <i>/</i> ${e(nombre.toUpperCase())}</span>
           <div class="ni-head-actions">
-            <div class="ni-switch" role="tablist" aria-label="Empresa">
-              ${listaEmpresas().map(em => `<button type="button" role="tab" aria-selected="${em === empresaActual}" class="${em === empresaActual ? 'on' : ''} ${em === 'CHIMU' ? 'chimu' : ''}" data-empresa="${e(em)}">${e(em)}</button>`).join('')}
-            </div>
+            <span class="ni-emp-chip ${empresaActual === 'CHIMU' ? 'chimu' : ''}">${e(empresaActual)}</span>
             <button type="button" class="ni-close" aria-label="Cerrar">${ic('x')}</button>
           </div>
         </div>
@@ -229,17 +266,18 @@
     </div>`;
   }
   function nombreDe(i) {
-    const c = cards[(i + cards.length) % cards.length];
+    const lista = visibles().length ? visibles() : cards;
+    const c = lista[(i + lista.length) % lista.length];
     return c.querySelector('h3')?.textContent.trim() || '';
   }
 
   function conectar(idx) {
     box.classList.remove('ni-ready');
     box.querySelector('.ni-close').onclick = cerrar;
-    box.querySelectorAll('[data-empresa]').forEach(b => b.onclick = () => { empresaActual = b.dataset.empresa; render(); });
     box.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
-      const n = (idx + Number(b.dataset.step) + cards.length) % cards.length;
-      negocioActual = { card: cards[n], nombre: cards[n].querySelector('h3').textContent.trim() };
+      const lista = visibles().length ? visibles() : cards;
+      const n = (idx + Number(b.dataset.step) + lista.length) % lista.length;
+      negocioActual = { card: lista[n], nombre: lista[n].querySelector('h3').textContent.trim() };
       render();
     });
     box.querySelectorAll('.ni-pbi').forEach(b => b.onclick = () => irAnalitica(b.dataset.area));

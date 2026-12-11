@@ -115,6 +115,10 @@ pregunta) con navegación lateral (barra superior en móvil):
 | 05 Resultados | ¿Qué resultados obtuvimos? | Venta o costos vs. promedio; aclara que toneladas vendidas ≠ transportadas |
 | Atención | ¿Qué información requiere atención? | Alertas generadas por reglas sobre los datos (costos sobre el promedio, unidades sin GPS, datos pendientes) |
 
+Arriba de las tarjetas, el filtro **Empresa** (San Fernando / Chimu) muestra solo
+los negocios de esa empresa (Chimu no tiene Cerdo vivo ni Pavo vivo) y la ficha se
+abre para la empresa elegida. La elección se recuerda en el navegador.
+
 Los capítulos sin datos no se muestran. Los volúmenes se comparan en tono
 neutro; solo costos (menor es mejor) y ventas (mayor es mejor) se marcan como
 *Favorable* o *A vigilar*.
