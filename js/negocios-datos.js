@@ -1279,7 +1279,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "7 unidades · flota tercera",
-          "imagen": "assets/img/flota/almacen-central.jpg"
+          "imagen": "assets/img/flota/sf-almacen-central.jpg"
         }
       }
     },
