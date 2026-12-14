@@ -238,3 +238,12 @@ En `index.html`, los CSS y JS se cargan con `?v=AAAAMMDD` (por ejemplo
 `css/eventos.css?v=20261127`). Cuando cambies un CSS o JS, actualiza ese número
 en todas las líneas. Así el navegador descarga la versión nueva y no usa una
 copia vieja guardada.
+
+## Créditos de imágenes
+
+Fotos de referencia de los macroinsumos (`assets/img/macroinsumos/`), tomadas de
+Wikimedia Commons y recortadas:
+
+- `maiz.jpg`: "Corn kernels.jpg", autor Danielgrad, licencia CC BY-SA 3.0.
+- `soya.jpg`: "Soybean.USDA.jpg", USDA, dominio público.
+- `frejol.jpg`: "Pinto beans.jpg", Brian Prechtel (USDA), dominio público.

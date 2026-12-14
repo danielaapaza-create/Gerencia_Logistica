@@ -952,18 +952,21 @@ const negociosIndicadores = {
             "partes": [
               {
                 "label": "Maíz",
-                "valor": 617316
+                "valor": 617316,
+                "imagen": "assets/img/macroinsumos/maiz.jpg"
               },
               {
                 "label": "Torta",
-                "valor": 202091
+                "valor": 202091,
+                "imagen": "assets/img/macroinsumos/soya.jpg"
               },
               {
                 "label": "Fréjol",
-                "valor": 64971
+                "valor": 64971,
+                "imagen": "assets/img/macroinsumos/frejol.jpg"
               }
             ],
-            "nota": "Toneladas ejecutadas al año · dashboard de Macroinsumos."
+            "nota": "Toneladas ejecutadas al año · dashboard de Macroinsumos. Fotos de referencia (Wikimedia Commons): maíz, Danielgrad, CC BY-SA 3.0; soya y fréjol, USDA, dominio público."
           },
           {
             "tipo": "split",
