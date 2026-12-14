@@ -1279,7 +1279,7 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "7 unidades · flota tercera",
-          "imagen": "assets/img/flota/camion-reparto.jpg"
+          "imagen": "assets/img/flota/almacen-central.jpg"
         }
       }
     },
@@ -2071,7 +2071,7 @@ const negociosIndicadores = {
           "composicion": [],
           "tipo": "Camión",
           "detalle": "1 unidad con GPS (4GFlota)",
-          "imagen": "assets/img/flota/camion-reparto.jpg",
+          "imagen": "assets/img/flota/almacen-central.jpg",
           "gps": 1
         },
         "flujo": [
