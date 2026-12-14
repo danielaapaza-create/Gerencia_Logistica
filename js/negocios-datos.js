@@ -998,6 +998,28 @@ const negociosIndicadores = {
             "nota": "Porcentajes del PDF."
           },
           {
+            "tipo": "split",
+            "capitulo": "entregas",
+            "pregunta": "¿Qué macroinsumos ingresan a almacén tercero?",
+            "titulo": "Ingreso a almacén tercero por producto",
+            "unidad": "t",
+            "partes": [
+              {
+                "label": "Torta",
+                "valor": 32870
+              },
+              {
+                "label": "Maíz",
+                "valor": 29888
+              },
+              {
+                "label": "Fréjol",
+                "valor": 7956
+              }
+            ],
+            "nota": "Toneladas al año · dashboard de Macroinsumos (ingreso a almacenes)."
+          },
+          {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
