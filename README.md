@@ -155,7 +155,7 @@ python3 herramientas/generar_formato_reunion.py datos/LOGIXSC_Datos_Fichas.xlsx 
 ```
 
 **Fuente actual de los datos:** los PDF de red logística (`assets/docs/`):
-costos, costo unitario, flota y volumen anual 2024, y los repartos del diagrama
+costos, costo unitario, flota y volumen anual, y los repartos del diagrama
 de red (San Fernando: mensual; Chimu: anual). El PDF no trae viajes, km ni GPS:
 la ficha los muestra como "dato pendiente". Cerdo vivo y Pavo vivo no figuran
 en la red de Chimu.

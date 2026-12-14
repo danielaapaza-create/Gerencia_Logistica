@@ -382,7 +382,7 @@
     const items = [];
     if (u) {
       const cu = conUnidad(u.valor, u.unidad);
-      const per = /2024/.test(u.nota || '') ? ' en 2024' : /mensual/i.test(u.nota || '') ? ' al mes' : '';
+      const per = /anual/i.test(u.nota || '') ? ' al año' : /mensual/i.test(u.nota || '') ? ' al mes' : '';
       // Viajes y km mensuales: no se mezclan con un volumen anual en la misma frase.
       const recMes = /mensual/i.test((v || km || {}).nota || ''), mismoPer = !(v || km) || recMes === (per === ' al mes');
       const rec = `${v ? ` <b>${nf(v.valor)} viajes</b>` : ''}${v && km ? ' y' : ''}${km ? ` <b>${corto(km.valor)} km</b>` : ''}`;

@@ -5,7 +5,7 @@
    LOGIXSC+ · Indicadores por negocio (ficha de "Nuestros negocios")
    ----------------------------------------------------------------------------
    FUENTE: PDF de la red logística de cada empresa (assets/docs/):
-     - Costos, costo unitario, flota y volumen anual: "Volúmenes Año 2024".
+     - Costos, costo unitario, flota y volumen anual: "Volúmenes" anuales.
      - Repartos (%, destinos, orígenes): diagrama de red (San Fernando: mensual;
        Chimu: anual). Las sumas se calcularon a partir de las cifras del diagrama.
    El PDF no incluye viajes, km ni GPS: se muestran como pendientes, salvo
@@ -23,10 +23,10 @@
    ========================================================================== */
 const negociosIndicadores = {
   "ejemplo": false,
-  "periodo": "Año 2024",
+  "periodo": "Anual",
   "fuentes": {
-    "SAN FERNANDO": "PDF \"Red Logística San Fernando\" · costos y volúmenes 2024 + diagrama de volúmenes mensuales",
-    "CHIMU": "PDF \"Red Logística Chimu\" · costos y volúmenes 2024 + diagrama de volúmenes anuales"
+    "SAN FERNANDO": "PDF \"Red Logística San Fernando\" · costos y volúmenes anuales + diagrama de volúmenes mensuales",
+    "CHIMU": "PDF \"Red Logística Chimu\" · costos y volúmenes anuales + diagrama de volúmenes anuales"
   },
   "meses": [],
   "empresas": {
@@ -39,9 +39,9 @@ const negociosIndicadores = {
             "titulo": "Pollos movilizados",
             "valor": 105000000,
             "unidad": "pollos",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "bird",
-            "def": "Pollos vivos transportados de las granjas de engorde a clientes y plantas de beneficio durante 2024."
+            "def": "Pollos vivos transportados de las granjas de engorde a clientes y plantas de beneficio en el año."
           },
           {
             "label": "Pollos por mes",
@@ -129,7 +129,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -403,9 +403,9 @@ const negociosIndicadores = {
             "titulo": "Pollitos movilizados",
             "valor": 163000000,
             "unidad": "pollitos",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "bird",
-            "def": "Pollitos bebé transportados de las plantas de incubación a las granjas durante 2024."
+            "def": "Pollitos bebé transportados de las plantas de incubación a las granjas en el año."
           },
           {
             "label": "Pollitos por mes",
@@ -421,7 +421,7 @@ const negociosIndicadores = {
             "titulo": "Viajes realizados",
             "valor": 384,
             "unidad": "viajes",
-            "nota": "Promedio mensual 2026 · 2025: 348",
+            "nota": "Promedio mensual",
             "icono": "truck",
             "def": "Promedio de viajes realizados por mes."
           },
@@ -430,7 +430,7 @@ const negociosIndicadores = {
             "titulo": "Km recorridos",
             "valor": 119571,
             "unidad": "km",
-            "nota": "Promedio mensual 2026 · 2025: 118,865",
+            "nota": "Promedio mensual",
             "icono": "route",
             "def": "Promedio de kilómetros recorridos por mes."
           }
@@ -503,7 +503,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -579,9 +579,9 @@ const negociosIndicadores = {
             "titulo": "Huevos incubables movilizados",
             "valor": 383000000,
             "unidad": "huevos",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "egg",
-            "def": "Huevos incubables transportados de las granjas reproductoras a las plantas de incubación durante 2024."
+            "def": "Huevos incubables transportados de las granjas reproductoras a las plantas de incubación en el año."
           },
           {
             "label": "Huevos por mes",
@@ -597,7 +597,7 @@ const negociosIndicadores = {
             "titulo": "Viajes realizados",
             "valor": 710,
             "unidad": "viajes",
-            "nota": "Promedio mensual 2026 · 2025: 603",
+            "nota": "Promedio mensual",
             "icono": "truck",
             "def": "Promedio de viajes realizados por mes."
           },
@@ -606,7 +606,7 @@ const negociosIndicadores = {
             "titulo": "Km recorridos",
             "valor": 174219,
             "unidad": "km",
-            "nota": "Promedio mensual 2026 · 2025: 182,068",
+            "nota": "Promedio mensual",
             "icono": "route",
             "def": "Promedio de kilómetros recorridos por mes."
           }
@@ -652,7 +652,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -721,9 +721,9 @@ const negociosIndicadores = {
             "titulo": "Toneladas transportadas",
             "valor": 872000,
             "unidad": "t",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "weight",
-            "def": "Alimento balanceado transportado desde las plantas de alimento durante 2024."
+            "def": "Alimento balanceado transportado desde las plantas de alimento en el año."
           },
           {
             "label": "Toneladas por mes",
@@ -739,7 +739,7 @@ const negociosIndicadores = {
             "titulo": "Viajes realizados",
             "valor": 2911,
             "unidad": "viajes",
-            "nota": "Promedio mensual 2026 · 2025: 2,809",
+            "nota": "Promedio mensual",
             "icono": "truck",
             "def": "Promedio de viajes realizados por mes."
           },
@@ -748,7 +748,7 @@ const negociosIndicadores = {
             "titulo": "Km recorridos",
             "valor": 527179,
             "unidad": "km",
-            "nota": "Promedio mensual 2026 · 2025: 536,836",
+            "nota": "Promedio mensual",
             "icono": "route",
             "def": "Promedio de kilómetros recorridos por mes."
           }
@@ -841,7 +841,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -928,9 +928,9 @@ const negociosIndicadores = {
             "titulo": "Toneladas transportadas",
             "valor": 1000000,
             "unidad": "t",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "weight",
-            "def": "Macroinsumos transportados de puertos y proveedores a plantas de alimento durante 2024."
+            "def": "Macroinsumos transportados de puertos y proveedores a plantas de alimento en el año."
           },
           {
             "label": "Toneladas por mes",
@@ -1001,7 +1001,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1086,9 +1086,9 @@ const negociosIndicadores = {
             "titulo": "Toneladas despachadas",
             "valor": 5425,
             "unidad": "t",
-            "nota": "Dato validado por la jefatura.",
+            "nota": "Anual · dato validado por la jefatura.",
             "icono": "weight",
-            "def": "Materiales e insumos despachados desde el almacén central durante 2024."
+            "def": "Materiales e insumos despachados desde el almacén central en el año."
           },
           {
             "label": "Toneladas por mes",
@@ -1104,7 +1104,7 @@ const negociosIndicadores = {
             "titulo": "Viajes realizados",
             "valor": 666,
             "unidad": "viajes",
-            "nota": "Dato validado por la jefatura.",
+            "nota": "Anual · dato validado por la jefatura.",
             "icono": "truck",
             "def": "Viajes realizados por la flota del almacén central en el año."
           },
@@ -1113,7 +1113,7 @@ const negociosIndicadores = {
             "titulo": "Km recorridos",
             "valor": 216533,
             "unidad": "km",
-            "nota": "Dato validado por la jefatura.",
+            "nota": "Anual · dato validado por la jefatura.",
             "icono": "route",
             "def": "Kilómetros recorridos por la flota del almacén central en el año."
           }
@@ -1241,8 +1241,7 @@ const negociosIndicadores = {
         ],
         "pendientes": [
           "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Confirmar unidades y GPS: la jefatura indica 7 unidades, pero también \"8 unidades\" en el detalle y 8 con GPS.",
-          "Confirmar el año de las cifras validadas (toneladas, viajes, km y costo)."
+          "Confirmar unidades y GPS: la jefatura indica 7 unidades, pero también \"8 unidades\" en el detalle y 8 con GPS."
         ],
         "area": "ALMACEN CENTRAL",
         "flota": {
@@ -1268,9 +1267,9 @@ const negociosIndicadores = {
             "titulo": "Pollos movilizados",
             "valor": 32500000,
             "unidad": "pollos",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "bird",
-            "def": "Pollos vivos transportados de las ruedas (granjas de engorde) a clientes y planta de beneficio durante 2024."
+            "def": "Pollos vivos transportados de las ruedas (granjas de engorde) a clientes y planta de beneficio en el año."
           }
         ],
         "bloques": [
@@ -1319,7 +1318,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1396,9 +1395,9 @@ const negociosIndicadores = {
             "titulo": "Pollitos movilizados",
             "valor": 62000000,
             "unidad": "pollitos",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "bird",
-            "def": "Pollitos bebé transportados de las plantas de incubación a las ruedas durante 2024."
+            "def": "Pollitos bebé transportados de las plantas de incubación a las ruedas en el año."
           }
         ],
         "bloques": [
@@ -1447,7 +1446,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1522,9 +1521,9 @@ const negociosIndicadores = {
             "titulo": "Huevos incubables movilizados",
             "valor": 78000000,
             "unidad": "huevos",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "egg",
-            "def": "Huevos incubables transportados de las granjas reproductoras a las plantas de incubación durante 2024."
+            "def": "Huevos incubables transportados de las granjas reproductoras a las plantas de incubación en el año."
           }
         ],
         "bloques": [
@@ -1568,7 +1567,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1639,9 +1638,9 @@ const negociosIndicadores = {
             "titulo": "Toneladas transportadas",
             "valor": 268000,
             "unidad": "t",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "weight",
-            "def": "Alimento balanceado transportado desde los molinos durante 2024."
+            "def": "Alimento balanceado transportado desde los molinos en el año."
           }
         ],
         "bloques": [
@@ -1706,7 +1705,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1793,9 +1792,9 @@ const negociosIndicadores = {
             "titulo": "Toneladas transportadas",
             "valor": 430000,
             "unidad": "t",
-            "nota": "Año 2024 (PDF).",
+            "nota": "Anual (PDF).",
             "icono": "weight",
-            "def": "Macroinsumos transportados de puertos y almacén tercero a molinos durante 2024."
+            "def": "Macroinsumos transportados de puertos y almacén tercero a molinos en el año."
           }
         ],
         "bloques": [
@@ -1821,7 +1820,7 @@ const negociosIndicadores = {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2024",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",
@@ -1934,16 +1933,16 @@ const negociosIndicadores = {
             "titulo": "Toneladas despachadas",
             "valor": 1529,
             "unidad": "t",
-            "nota": "Año 2025 · dato validado por la jefatura.",
+            "nota": "Anual · dato validado por la jefatura.",
             "icono": "weight",
-            "def": "Materiales e insumos despachados desde el almacén central durante 2024."
+            "def": "Materiales e insumos despachados desde el almacén central en el año."
           },
           {
             "label": "Viajes realizados",
             "titulo": "Viajes realizados",
             "valor": 170,
             "unidad": "viajes",
-            "nota": "Año 2025 · dato validado por la jefatura.",
+            "nota": "Anual · dato validado por la jefatura.",
             "icono": "truck",
             "def": "Viajes realizados por la flota del almacén central en el año."
           },
@@ -1952,7 +1951,7 @@ const negociosIndicadores = {
             "titulo": "Km recorridos",
             "valor": 61733,
             "unidad": "km",
-            "nota": "Año 2025 · dato validado por la jefatura.",
+            "nota": "Anual · dato validado por la jefatura.",
             "icono": "route",
             "def": "Kilómetros recorridos por la flota del almacén central en el año."
           }
@@ -2011,13 +2010,13 @@ const negociosIndicadores = {
               }
             ],
             "sustantivo": "destino",
-            "nota": "Toneladas por destino · año 2025 (dato de la jefatura)."
+            "nota": "Toneladas por destino al año (dato de la jefatura)."
           },
           {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
-            "titulo": "Costo logístico · año 2025",
+            "titulo": "Costo logístico anual",
             "items": [
               {
                 "label": "Costo logístico anual",

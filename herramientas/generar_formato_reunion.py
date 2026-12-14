@@ -160,7 +160,7 @@ for neg in NEGOCIOS:
         ws.column_dimensions[ws.cell(1, j).column_letter].width = w
     ws.column_dimensions['J'].hidden = True
     ws.cell(1, 1, neg + ' · validación de datos').font = fT
-    ws.cell(2, 1, 'Cifras que hoy muestra el portal (PDF de red logística, año 2024). Marcar el Estado de cada fila; '
+    ws.cell(2, 1, 'Cifras que hoy muestra el portal (datos anuales de la red logística). Marcar el Estado de cada fila; '
                   'si la cifra cambia, escribirla en "Valor sincerado".').font = fS
     r = 4
     r = cabecera(ws, r)
@@ -250,7 +250,7 @@ for neg in NEGOCIOS:
         r = barra(ws, r, 'DATOS QUE NO ESTÁN EN EL PDF  ·  Pedir en la reunión', fSec, fillSec)
         ini = r
         for concepto, unidad in FALTANTES_COMUNES + FALTANTES.get(neg, []):
-            r = fila_dato(ws, r, concepto, None, unidad, 'No está en el PDF', 'Indicar el periodo (2024 u otro) en el comentario.', 'nuevo', nuevo=True)
+            r = fila_dato(ws, r, concepto, None, unidad, 'No está en el PDF', 'Valor anual.', 'nuevo', nuevo=True)
         for rr in range(ini, r): dv.add(ws.cell(rr, 6))
 
         # Preguntas de esta empresa
@@ -302,7 +302,7 @@ def tit(r, t):
 r = tit(r, 'CÓMO USAR ESTE FORMATO')
 pasos = [
     ('1.', 'Hay una hoja por negocio, con San Fernando y Chimu. Cada fila es una cifra que hoy muestra el portal.'),
-    ('2.', '"Valor actual" viene de los PDF de red logística (2024). Origen: PDF = leído tal cual; Cálculo = suma o división de cifras del PDF; Interpretación = lectura que hay que confirmar (resaltada en naranja).'),
+    ('2.', '"Valor actual" viene de los PDF de red logística (datos anuales). Origen: PDF = leído tal cual; Cálculo = suma o división de cifras del PDF; Interpretación = lectura que hay que confirmar (resaltada en naranja).'),
     ('3.', 'En "Estado" elegir: Correcto, Corregir (escribir el dato en "Valor sincerado"), No publicar o No existe.'),
     ('4.', '"Valor final" se calcula solo: es el valor sincerado si se escribió uno; si no, el valor actual.'),
     ('5.', 'Valores en números, sin unidades ni símbolos (1460000, no "S/ 1.46 M"; 17, no "17%").'),
@@ -356,7 +356,7 @@ r += 1
 for q in ['¿El apellido correcto es "Obregoso" (como figura en Power BI) u "Orbegoso"?',
           '"Clevex": ¿nombre completo y rol en Chimu?',
           'En Chimu, el "% de peso en el costo logístico total" no cuadra con los montos del PDF. ¿Cuál es el dato correcto?',
-          '¿Se mantienen los datos de 2024 o hay cifras más recientes para publicar?',
+          '¿Hay cifras anuales más recientes para publicar?',
           '¿Qué datos NO deben publicarse en el portal (costos, volúmenes)?',
           '¿Quién actualizará los datos y cada cuánto?']:
     celda(ws, r, 2, q)
