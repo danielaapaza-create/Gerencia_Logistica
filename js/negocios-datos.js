@@ -945,6 +945,28 @@ const negociosIndicadores = {
         "bloques": [
           {
             "tipo": "split",
+            "capitulo": "volumen",
+            "pregunta": "¿Qué movemos?",
+            "titulo": "Toneladas ejecutadas por producto",
+            "unidad": "t",
+            "partes": [
+              {
+                "label": "Maíz",
+                "valor": 617316
+              },
+              {
+                "label": "Torta",
+                "valor": 202091
+              },
+              {
+                "label": "Fréjol",
+                "valor": 64971
+              }
+            ],
+            "nota": "Toneladas ejecutadas al año · dashboard de Macroinsumos."
+          },
+          {
+            "tipo": "split",
             "capitulo": "entregas",
             "pregunta": "¿Por dónde ingresa?",
             "titulo": "Origen de los macroinsumos",
@@ -996,28 +1018,6 @@ const negociosIndicadores = {
               }
             ],
             "nota": "Porcentajes del PDF."
-          },
-          {
-            "tipo": "split",
-            "capitulo": "entregas",
-            "pregunta": "¿Qué macroinsumos movilizamos?",
-            "titulo": "Toneladas ejecutadas por producto",
-            "unidad": "t",
-            "partes": [
-              {
-                "label": "Maíz",
-                "valor": 617316
-              },
-              {
-                "label": "Torta",
-                "valor": 202091
-              },
-              {
-                "label": "Fréjol",
-                "valor": 64971
-              }
-            ],
-            "nota": "Toneladas ejecutadas al año · dashboard de Macroinsumos."
           },
           {
             "tipo": "stats",

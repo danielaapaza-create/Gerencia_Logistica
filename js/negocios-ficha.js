@@ -333,7 +333,7 @@
     const kp = k => (d.kpis || []).find(x => x.label.toLowerCase().startsWith(k));
     const bloques = d.bloques || [];
     const porCap = cap => bloques.filter(b => (b.capitulo || ({ split: 'entregas', ranking: 'canales', stats: 'resultados' })[b.tipo]) === cap);
-    const entregas = porCap('entregas'), canales = porCap('canales'), resultados = porCap('resultados');
+    const entregas = porCap('entregas'), canales = porCap('canales'), resultados = porCap('resultados'), queMovemos = porCap('volumen');
     const atencion = MOSTRAR_ALERTAS ? puntosAtencion(d) : [];
     const out = [];
     let n = 0;
@@ -359,7 +359,8 @@
       d.flujo ? 'Recorrido del producto según el diagrama de red logística, con la cifra principal de cada etapa.' : 'Recorrido conceptual del producto, de principio a fin. Las cifras indican dónde se mide cada etapa.', flujo(d, kp, entregas, canales), false);
     const conProm = (d.kpis || []).some(k => k.promedio);
     if ((d.kpis || []).length) cap('ni-c-volumen', 'chart-column', 'Volumen', '¿Cuánto movilizamos?',
-      conProm ? 'Lo que la operación movió durante el mes, comparado con su promedio mensual.' : 'Volumen movilizado según la red logística. Cada indicador señala su periodo.', volumen(d));
+      conProm ? 'Lo que la operación movió durante el mes, comparado con su promedio mensual.' : 'Volumen movilizado según la red logística. Cada indicador señala su periodo.',
+      volumen(d) + queMovemos.map(b => `<div class="ni-sub"><h5>${e(b.pregunta || '¿Qué movemos?')}</h5></div>${splitCard(b)}`).join(''));
     if (d.flota) cap('ni-c-recursos', 'truck', 'Recursos', '¿Con qué recursos operamos?',
       'La flota asignada a este eslabón de la red y cómo se compone.', recursos(d, kp));
     if (entregas.length) cap('ni-c-entregas', entregas[0].capitulo === 'entregas' && /entrega/i.test(entregas[0].pregunta || '') ? 'package-check' : 'layers',
