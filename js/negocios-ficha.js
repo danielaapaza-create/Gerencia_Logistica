@@ -66,6 +66,9 @@
   }
   const GLOSARIO = {
     'Distribución': ['truck', 'La empresa entrega el producto al cliente con su flota.'],
+    'Maíz': ['wheat', 'Maíz amarillo duro, principal insumo del alimento balanceado.'],
+    'Torta': ['leaf', 'Torta de soya: harina proteica, insumo del alimento balanceado.'],
+    'Fréjol': ['bean', 'Fréjol (grano), insumo del alimento balanceado.'],
     'Recoge (cliente)': ['store', 'El cliente retira el producto con su propio transporte.'],
     'Granja propia': ['tractor', 'Producción enviada a granjas de la empresa.'],
     'Venta': ['shopping-cart', 'Producción destinada a venta a terceros.'],
@@ -610,12 +613,15 @@
         ${ps.map(p => `<div class="seg s${p.i}" style="--w:${p.pc}%" tabindex="0" data-tip-title="${e(p.label)}" data-tip="${e((p.g[1] !== p.label ? p.g[1] + ' · ' : '') + pct(p.pc) + valTxt(p))}">
             ${p.pc >= 14 ? `<span>${ic(p.g[0])}${pct(p.pc, 0)}</span>` : ''}</div>`).join('')}
       </div>
-      <div class="ni-seg-legend">
+      ${ps.some(p => p.imagen) || ps.every(p => ['wheat', 'leaf', 'bean'].includes(p.g[0])) ? `<div class="ni-prod-grid">${ps.map(p => `<figure class="ni-prod">
+          <div class="ni-prod-img${p.imagen ? '' : ' sin-foto c' + p.i}">${p.imagen ? `<img src="${e(p.imagen)}" alt="${e(p.label)}" loading="lazy">` : ic(p.g[0])}<span class="s${p.i}">${pct(p.pc, 0)}</span></div>
+          <figcaption><b>${e(p.label)}</b><span>${e(valTxt(p).replace(/^ · /, ''))}</span></figcaption>
+        </figure>`).join('')}</div>` : `<div class="ni-seg-legend">
         ${ps.map(p => `<div class="ni-seg-item">
           <span class="ni-seg-ico s${p.i}">${ic(p.g[0])}</span>
           <div><b>${pct(p.pc, p.pc < 2 ? 1 : 0)}</b><span>${p.g[1] !== p.label ? term(e(p.label), p.g[1]) : e(p.label)}${e(valTxt(p))}</span></div>
         </div>`).join('')}
-      </div>
+      </div>`}
       ${b.nota ? `<p class="ni-note">${ic('info')} ${e(b.nota)}${b.unidad !== '%' ? ' Unidad: ' + e(unidadLarga(b.unidad)) + '.' : ''}</p>` : ''}
     </article>`;
   }

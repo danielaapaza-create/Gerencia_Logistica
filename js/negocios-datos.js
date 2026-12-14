@@ -924,22 +924,22 @@ const negociosIndicadores = {
         "responsable": "Por confirmar",
         "kpis": [
           {
-            "label": "Toneladas transportadas",
-            "titulo": "Toneladas transportadas",
-            "valor": 1000000,
+            "label": "Toneladas ejecutadas",
+            "titulo": "Toneladas ejecutadas",
+            "valor": 883128,
             "unidad": "t",
-            "nota": "Anual (PDF).",
+            "nota": "Anual · dashboard de Macroinsumos.",
             "icono": "weight",
-            "def": "Macroinsumos transportados de puertos y proveedores a plantas de alimento en el año."
+            "def": "Toneladas de macroinsumos descargadas y ejecutadas en el año (Callao y Chancay)."
           },
           {
             "label": "Toneladas por mes",
             "titulo": "Toneladas por mes",
-            "valor": 64158,
+            "valor": 73594,
             "unidad": "t",
-            "nota": "Volumen mensual del diagrama de red (PDF).",
+            "nota": "Promedio mensual: toneladas del año ÷ 12.",
             "icono": "calendar",
-            "def": "Suma de los ingresos mensuales del diagrama: Puerto Callao y proveedor local."
+            "def": "Toneladas ejecutadas en el año divididas entre 12 meses."
           }
         ],
         "bloques": [

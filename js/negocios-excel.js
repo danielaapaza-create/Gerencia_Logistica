@@ -173,7 +173,7 @@
       if (!b) { avisos.push('Bloques_Valores fila ' + r._fila + ': el ID "' + limpio(r['ID bloque']) + '" no existe en Bloques'); return; }
       const valor = numero(r.Valor, 'Bloques_Valores fila ' + r._fila, avisos); if (valor === null) return;
       const label = limpio(r.Etiqueta);
-      if (b.tipo !== 'stats') { b.partes.push({ label, valor }); return; }
+      if (b.tipo !== 'stats') { const pa = { label, valor }; if (limpio(r['Imagen (ruta)'])) pa.imagen = limpio(r['Imagen (ruta)']); b.partes.push(pa); return; }
       const it = { label, valor };
       if (si(r['Moneda (S/)'])) it.moneda = true;
       const decs = numero(r.Decimales, 'Bloques_Valores fila ' + r._fila, avisos);
