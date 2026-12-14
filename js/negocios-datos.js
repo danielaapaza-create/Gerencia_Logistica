@@ -1000,24 +1000,24 @@ const negociosIndicadores = {
           {
             "tipo": "split",
             "capitulo": "entregas",
-            "pregunta": "¿Qué macroinsumos ingresan a almacén tercero?",
-            "titulo": "Ingreso a almacén tercero por producto",
+            "pregunta": "¿Qué macroinsumos movilizamos?",
+            "titulo": "Toneladas ejecutadas por producto",
             "unidad": "t",
             "partes": [
               {
-                "label": "Torta",
-                "valor": 32870
+                "label": "Maíz",
+                "valor": 617316
               },
               {
-                "label": "Maíz",
-                "valor": 29888
+                "label": "Torta",
+                "valor": 202091
               },
               {
                 "label": "Fréjol",
-                "valor": 7956
+                "valor": 64971
               }
             ],
-            "nota": "Toneladas al año · dashboard de Macroinsumos (ingreso a almacenes)."
+            "nota": "Toneladas ejecutadas al año · dashboard de Macroinsumos."
           },
           {
             "tipo": "stats",
