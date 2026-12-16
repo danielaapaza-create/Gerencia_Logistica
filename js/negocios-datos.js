@@ -972,19 +972,19 @@ const negociosIndicadores = {
             "tipo": "split",
             "capitulo": "entregas",
             "pregunta": "¿Por dónde ingresa?",
-            "titulo": "Origen de los macroinsumos",
+            "titulo": "Toneladas manifestadas por puerto",
             "unidad": "t",
             "partes": [
               {
                 "label": "Puerto Callao",
-                "valor": 61094
+                "valor": 469453
               },
               {
-                "label": "Proveedor local",
-                "valor": 3064
+                "label": "Puerto Chancay",
+                "valor": 414925
               }
             ],
-            "nota": "Volumen mensual del diagrama de red."
+            "nota": "Toneladas al año · dashboard de Macroinsumos."
           },
           {
             "tipo": "split",
@@ -1069,9 +1069,9 @@ const negociosIndicadores = {
           {
             "orden": 1,
             "icono": "map-pin",
-            "nombre": "Puerto Callao / proveedor local",
-            "desc": "Ingreso de macroinsumos.",
-            "dato": "95% · 5%"
+            "nombre": "Puertos Callao y Chancay",
+            "desc": "Ingreso de macroinsumos por puerto.",
+            "dato": "Callao 53% · Chancay 47%"
           },
           {
             "orden": 2,
@@ -1099,7 +1099,7 @@ const negociosIndicadores = {
             "icono": "factory",
             "nombre": "Plantas de alimento",
             "desc": "Plantas Chancay y Lurín.",
-            "dato": "59% · 41%"
+            "dato": "Chancay 59% · Lurín 41%"
           }
         ]
       },
@@ -1888,16 +1888,16 @@ const negociosIndicadores = {
           {
             "orden": 1,
             "icono": "map-pin",
-            "nombre": "Puertos",
-            "desc": "Paita y Salaverry.",
-            "dato": "42% · 58%"
+            "nombre": "Puertos Salaverry y Paita",
+            "desc": "Ingreso de macroinsumos por puerto.",
+            "dato": "Salaverry 58% · Paita 42%"
           },
           {
             "orden": 1,
             "icono": "map-pin",
-            "nombre": "Puertos",
-            "desc": "Paita y Salaverry.",
-            "dato": "42% · 58%"
+            "nombre": "Puertos Salaverry y Paita",
+            "desc": "Ingreso de macroinsumos por puerto.",
+            "dato": "Salaverry 58% · Paita 42%"
           },
           {
             "orden": 2,
