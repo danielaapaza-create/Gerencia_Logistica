@@ -1280,7 +1280,30 @@ const negociosIndicadores = {
           "tipo": "Camión",
           "detalle": "7 unidades · flota tercera",
           "imagen": "assets/img/flota/sf-almacen-central.jpg"
-        }
+        },
+        "flujo": [
+          {
+            "orden": 1,
+            "icono": "warehouse",
+            "nombre": "Almacén central",
+            "desc": "Recepción y almacenamiento de materiales e insumos.",
+            "dato": ""
+          },
+          {
+            "orden": 2,
+            "icono": "truck",
+            "nombre": "Transporte",
+            "desc": "Flota tercera.",
+            "dato": "7 unidades · 666 viajes"
+          },
+          {
+            "orden": 3,
+            "icono": "flag",
+            "nombre": "Destinos",
+            "desc": "Granjas, plantas, almacenes y CDs.",
+            "dato": "21 destinos"
+          }
+        ]
       }
     },
     "CHIMU": {
@@ -1389,6 +1412,13 @@ const negociosIndicadores = {
           "imagen": "assets/img/flota/pollo-vivo-trailer.jpg"
         },
         "flujo": [
+          {
+            "orden": 1,
+            "icono": "warehouse",
+            "nombre": "Ruedas de engorde",
+            "desc": "Rueda Norte, Centro y Sur.",
+            "dato": "33% · 44% · 23%"
+          },
           {
             "orden": 2,
             "icono": "truck",
@@ -1893,25 +1923,11 @@ const negociosIndicadores = {
             "dato": "Salaverry 58% · Paita 42%"
           },
           {
-            "orden": 1,
-            "icono": "map-pin",
-            "nombre": "Puertos Salaverry y Paita",
-            "desc": "Ingreso de macroinsumos por puerto.",
-            "dato": "Salaverry 58% · Paita 42%"
-          },
-          {
             "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
             "dato": "18 unidades"
-          },
-          {
-            "orden": 2,
-            "icono": "warehouse",
-            "nombre": "Almacén tercero",
-            "desc": "Almacenamiento antes de molino.",
-            "dato": ""
           },
           {
             "orden": 3,
@@ -1925,20 +1941,6 @@ const negociosIndicadores = {
             "icono": "warehouse",
             "nombre": "Almacén tercero",
             "desc": "Se almacena y luego se traslada al molino.",
-            "dato": ""
-          },
-          {
-            "orden": 3,
-            "icono": "truck",
-            "nombre": "Transporte",
-            "desc": "Flota tercera.",
-            "dato": "18 unidades"
-          },
-          {
-            "orden": 4,
-            "icono": "factory",
-            "nombre": "Molinos",
-            "desc": "Milagro, Trujillo y Sullana.",
             "dato": ""
           },
           {
