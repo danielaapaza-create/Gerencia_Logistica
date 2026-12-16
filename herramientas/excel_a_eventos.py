@@ -85,7 +85,7 @@ def js(v):
 
 # ------------------------------------------------------------------ Agenda
 eventos, areas = [], {}
-for r, d in filas('Agenda'):
+for r, d in (filas('Agenda') if 'Agenda' in wb.sheetnames else []):
     f, ini, fin = fecha_iso(col(d, 'Fecha')), hora(col(d, 'Hora inicio')), hora(col(d, 'Hora fin'))
     tipo, area, tema, lugar = txt(col(d, 'Tipo')), txt(col(d, 'Área')), txt(col(d, 'Nombre')), txt(col(d, 'Lugar'))
     if not (f and ini and tipo and area and tema and lugar):
@@ -99,16 +99,24 @@ for r, d in filas('Agenda'):
 eventos.sort(key=lambda e: (e['fecha'], e['inicio']))
 
 ruta_ev = os.path.join(RAIZ, 'js', 'eventos-datos.js')
-out = cabecera(ruta_ev, 'const AREAS_EVENTOS')
-out += 'const AREAS_EVENTOS = {\n' + ',\n'.join('  %s: %s' % (js(k), js(v)) for k, v in areas.items()) + '\n};\n\n'
-out += 'const eventosLogistica = [\n' + ',\n'.join('  ' + js(e) for e in eventos) + '\n];\n'
-open(ruta_ev, 'w', encoding='utf-8').write(out)
+if 'Agenda' in wb.sheetnames:
+  out = cabecera(ruta_ev, 'const AREAS_EVENTOS')
+  out += 'const AREAS_EVENTOS = {\n' + ',\n'.join('  %s: %s' % (js(k), js(v)) for k, v in areas.items()) + '\n};\n\n'
+  out += 'const eventosLogistica = [\n' + ',\n'.join('  ' + js(e) for e in eventos) + '\n];\n'
+  open(ruta_ev, 'w', encoding='utf-8').write(out)
 
 # ------------------------------------------------------------------ Hitos
 hitos = []
-for r, d in filas('Hitos'):
+OTRAS = ('LEEME', 'Listas', 'Agenda', 'Aniversarios_Bienvenidas', 'Aniversarios y bienvenidas')
+hojas_hitos = ['Hitos'] if 'Hitos' in wb.sheetnames else [h for h in wb.sheetnames if h not in OTRAS]
+def filas_hitos():
+    for h in hojas_hitos:
+        for r, d in filas(h):
+            d['_hoja'] = h
+            yield r, d
+for r, d in filas_hitos():
     cat = CATEG.get((txt(col(d, 'Categoría')) or '').lower())
-    titulo, area, emp = txt(col(d, 'Título')), txt(col(d, 'Área')), EMPRESA.get((txt(col(d, 'Empresa')) or '').lower())
+    titulo, area, emp = txt(col(d, 'Título')), txt(col(d, 'Área')) or (d['_hoja'] if d['_hoja'] != 'Hitos' else None), EMPRESA.get((txt(col(d, 'Empresa')) or '').lower())
     if not (cat and titulo and area and emp):
         avisos.append('Hitos fila %d: falta un dato obligatorio; no se publica.' % r); continue
     anio, mes, dia = col(d, 'Año'), txt(col(d, 'Mes')), col(d, 'Día')
@@ -120,17 +128,18 @@ for r, d in filas('Hitos'):
                   'descripcion': txt(col(d, 'Descripción')),
                   'impacto': {'valor': cifra, 'etiqueta': que or ''} if cifra else None,
                   'equipo': txt(col(d, 'Equipo')), 'imagen': foto(col(d, 'Foto')),
-                  'confirmar': txt(col(d, '¿Datos confirmados')) != 'Sí'})
+                  'confirmar': (txt(col(d, '¿Datos confirmados')) != 'Sí') if col(d, '¿Datos confirmados') is not None or d['_hoja'] == 'Hitos' else str(col(d, 'Registrado por') or '').startswith('(ya publicado')})
 
-for r, d in filas('Aniversarios_Bienvenidas'):
+hoja_per = next((h for h in ('Aniversarios_Bienvenidas', 'Aniversarios y bienvenidas') if h in wb.sheetnames), None)
+for r, d in (filas(hoja_per) if hoja_per else []):
     tipo, nombre, cargo = txt(col(d, 'Tipo')), txt(col(d, 'Nombre')), txt(col(d, 'Cargo'))
     emp, ingreso = EMPRESA.get((txt(col(d, 'Empresa')) or '').lower()), col(d, 'Fecha de ingreso')
-    if txt(col(d, '¿Autoriza')) != 'Sí':
+    if txt(col(d, '¿Autoriza') or col(d, '¿La persona autoriza')) != 'Sí':
         avisos.append('Aniversarios fila %d (%s): sin autorización; no se publica.' % (r, nombre)); continue
     if not (tipo and nombre and cargo and emp and isinstance(ingreso, (dt.date, dt.datetime))):
         avisos.append('Aniversarios fila %d: falta un dato obligatorio; no se publica.' % r); continue
     item = {'categoria': 'aniversario' if tipo.startswith('Aniversario') else 'bienvenida', 'empresa': emp,
-            'area': txt(col(d, 'Área')), 'persona': nombre, 'cargo': cargo, 'mensaje': txt(col(d, 'Mensaje')),
+            'area': txt(col(d, 'Área')) or txt(col(d, 'Negocio')), 'persona': nombre, 'cargo': cargo, 'mensaje': txt(col(d, 'Mensaje')),
             'imagen': foto(col(d, 'Foto')), 'confirmar': False}
     if item['categoria'] == 'aniversario':
         anio = col(d, 'Año en que se publica')
@@ -147,6 +156,6 @@ out = cabecera(ruta_hi, 'const hitosEquipo')
 out += 'const hitosEquipo = [\n' + ',\n'.join('  ' + js(h) for h in hitos) + '\n];\n'
 open(ruta_hi, 'w', encoding='utf-8').write(out)
 
-print('Agenda: %d eventos -> js/eventos-datos.js' % len(eventos))
+print(('Agenda: %d eventos -> js/eventos-datos.js' % len(eventos)) if 'Agenda' in wb.sheetnames else 'Agenda: sin hoja Agenda (no se modifica js/eventos-datos.js)')
 print('Hitos: %d (incluye aniversarios y bienvenidas) -> js/hitos-datos.js' % len(hitos))
 for a in avisos: print('  AVISO:', a)

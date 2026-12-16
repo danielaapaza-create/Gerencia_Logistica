@@ -22,7 +22,8 @@ extraídos a `assets/` sin recomprimir ni modificar.
 ├── datos/
 │   ├── LOGIXSC_Datos_Fichas.xlsx          # FUENTE de las fichas de negocio (editar este)
 │   ├── LOGIXSC_Solicitud_Datos_Jefatura.xlsx # Formato de reunión: validar/sincerar cifras (no lo lee el portal)
-│   └── LOGIXSC_Eventos_Hitos.xlsx         # Recopilar agenda, hitos, aniversarios y bienvenidas
+│   ├── LOGIXSC_Eventos_Hitos.xlsx         # Recopilar agenda, hitos, aniversarios y bienvenidas
+│   └── LOGIXSC_Recopilacion_Hitos.xlsx    # Hitos por negocio para completar en línea (Excel Online)
 ├── herramientas/
 │   ├── generar_formato_reunion.py   # Crea el formato de reunión desde Datos_Fichas
 │   ├── aplicar_formato_reunion.py   # Pasa los valores sincerados a Datos_Fichas
@@ -231,6 +232,19 @@ tarjeta gira y en el reverso aparece el equipo agrupado por sede. Desde ahí,
 `js/organigramas-datos.js` (fuente: Teams → Organización). Para agregar el
 equipo de otro líder, crea su bloque con una clave nueva y pon esa clave en
 `data-org` de su tarjeta.
+
+### Recopilar hitos en línea
+
+`datos/LOGIXSC_Recopilacion_Hitos.xlsx` está pensado para subirse a OneDrive o
+SharePoint y completarse en línea: una pestaña por negocio (más "Gerencia y otras
+áreas") y otra para aniversarios y bienvenidas. Cuando esté lleno, se descarga y:
+
+```bash
+python3 herramientas/excel_a_eventos.py LOGIXSC_Recopilacion_Hitos.xlsx
+```
+
+El área de cada hito es el nombre de su pestaña. Este archivo no tiene hoja Agenda,
+así que no modifica `js/eventos-datos.js`.
 
 ## Caché del navegador
 
