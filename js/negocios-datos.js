@@ -774,20 +774,20 @@ const negociosIndicadores = {
           {
             "label": "Viajes realizados",
             "titulo": "Viajes realizados",
-            "valor": 2911,
+            "valor": 33638,
             "unidad": "viajes",
-            "nota": "Promedio mensual",
+            "nota": "Anual · suma de los 12 meses (dashboard).",
             "icono": "truck",
-            "def": "Promedio de viajes realizados por mes."
+            "def": "Viajes de la flota de alimento balanceado en el año."
           },
           {
             "label": "Km recorridos",
             "titulo": "Km recorridos",
-            "valor": 527179,
+            "valor": 5966332,
             "unidad": "km",
-            "nota": "Promedio mensual",
+            "nota": "Anual · suma de los 12 meses (dashboard).",
             "icono": "route",
-            "def": "Promedio de kilómetros recorridos por mes."
+            "def": "Kilómetros de la flota de alimento balanceado en el año."
           }
         ],
         "bloques": [
@@ -898,6 +898,122 @@ const negociosIndicadores = {
                 "nota": "Según el PDF"
               }
             ]
+          },
+          {
+            "tipo": "mensual",
+            "capitulo": "recursos",
+            "pregunta": "¿Cómo se reparten los viajes en el año?",
+            "titulo": "Viajes por mes",
+            "unidad": "viajes",
+            "partes": [
+              {
+                "label": "Enero",
+                "valor": 2842
+              },
+              {
+                "label": "Febrero",
+                "valor": 2545
+              },
+              {
+                "label": "Marzo",
+                "valor": 2630
+              },
+              {
+                "label": "Abril",
+                "valor": 2672
+              },
+              {
+                "label": "Mayo",
+                "valor": 2911
+              },
+              {
+                "label": "Junio",
+                "valor": 2779
+              },
+              {
+                "label": "Julio",
+                "valor": 2859
+              },
+              {
+                "label": "Agosto",
+                "valor": 2917
+              },
+              {
+                "label": "Setiembre",
+                "valor": 2831
+              },
+              {
+                "label": "Octubre",
+                "valor": 2932
+              },
+              {
+                "label": "Noviembre",
+                "valor": 2857
+              },
+              {
+                "label": "Diciembre",
+                "valor": 2863
+              }
+            ],
+            "nota": "Dashboard de Alimento balanceado."
+          },
+          {
+            "tipo": "mensual",
+            "capitulo": "recursos",
+            "pregunta": "¿Cómo se reparten los viajes en el año?",
+            "titulo": "Kilómetros recorridos por mes",
+            "unidad": "km",
+            "partes": [
+              {
+                "label": "Enero",
+                "valor": 539978
+              },
+              {
+                "label": "Febrero",
+                "valor": 452816
+              },
+              {
+                "label": "Marzo",
+                "valor": 493298
+              },
+              {
+                "label": "Abril",
+                "valor": 484000
+              },
+              {
+                "label": "Mayo",
+                "valor": 521197
+              },
+              {
+                "label": "Junio",
+                "valor": 500331
+              },
+              {
+                "label": "Julio",
+                "valor": 498273
+              },
+              {
+                "label": "Agosto",
+                "valor": 566272
+              },
+              {
+                "label": "Setiembre",
+                "valor": 448930
+              },
+              {
+                "label": "Octubre",
+                "valor": 514949
+              },
+              {
+                "label": "Noviembre",
+                "valor": 481129
+              },
+              {
+                "label": "Diciembre",
+                "valor": 465159
+              }
+            ],
+            "nota": "Dashboard de Alimento balanceado."
           }
         ],
         "pendientes": [],
