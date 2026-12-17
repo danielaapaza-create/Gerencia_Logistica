@@ -1301,10 +1301,7 @@ const negociosIndicadores = {
             ]
           }
         ],
-        "pendientes": [
-          "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Confirmar cuántas de las 7 unidades tienen GPS (la jefatura indicó 8)."
-        ],
+        "pendientes": [],
         "area": "ALMACEN CENTRAL",
         "flota": {
           "unidades": 7,
@@ -1320,7 +1317,8 @@ const negociosIndicadores = {
           ],
           "tipo": "Camión",
           "detalle": "7 unidades: 2 propias y 5 alquiladas",
-          "imagen": "assets/img/flota/sf-almacen-central.jpg"
+          "imagen": "assets/img/flota/sf-almacen-central.jpg",
+          "gps": 7
         },
         "flujo": [
           {
