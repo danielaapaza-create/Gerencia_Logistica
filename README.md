@@ -251,8 +251,8 @@ así que no modifica `js/eventos-datos.js`.
 Un bloque con Tipo `monitoreo` (hoja Bloques) crea el capítulo **Calidad**. En
 Bloques_Valores, cada atributo lleva su valor y unidad, y además **Mínimo/Máximo**
 (rango óptimo, por ejemplo una temperatura) o **Meta** (por ejemplo un % de
-cumplimiento). La ficha indica si el valor está dentro del rango o cuánto le falta
-para la meta.
+cumplimiento). La ficha muestra solo el atributo y su referencia (rango óptimo o
+meta); el valor medido queda en el Excel pero no se publica.
 
 ## Caché del navegador
 

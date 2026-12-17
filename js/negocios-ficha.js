@@ -369,7 +369,7 @@
     if (d.flota) cap('ni-c-recursos', 'truck', 'Recursos', '¿Con qué recursos operamos?',
       'La flota asignada a este eslabón de la red y cómo se compone.', recursos(d, kp));
     if (calidad.length) cap('ni-c-calidad', 'thermometer', 'Calidad', calidad[0].pregunta || '¿Cómo cuidamos el producto en el viaje?',
-      'Atributos que se monitorean en cada viaje, comparados con su rango óptimo o su meta.', calidad.map(monitoreoCard).join(''));
+      'Atributos que se monitorean en cada viaje y su rango óptimo o meta.', calidad.map(monitoreoCard).join(''));
     if (entregas.length) cap('ni-c-entregas', entregas[0].capitulo === 'entregas' && /entrega/i.test(entregas[0].pregunta || '') ? 'package-check' : 'layers',
       entregas.length === 1 && /entrega/i.test(entregas[0].pregunta || '') ? 'Entregas' : 'Distribución',
       entregas[0].pregunta || '¿Cómo distribuimos?', 'Cómo se reparte el volumen entre orígenes y destinos de la operación.', entregas.map(splitCard).join(''));
@@ -602,29 +602,14 @@
     const dec = v => { const t = String(v).split('.')[1]; return t ? Math.min(t.length, 2) : 0; };
     const fmt = (v, it, propio) => v == null ? '' : Number(v).toLocaleString('es-PE', { minimumFractionDigits: propio ? dec(v) : (it.decimales != null ? it.decimales : dec(v)), maximumFractionDigits: propio ? dec(v) : (it.decimales != null ? it.decimales : dec(v)) });
     const u = it => it.unidad === '%' ? '%' : it.unidad ? ' ' + e(it.unidad) : '';
+    // Se muestra qué se monitorea y su referencia (rango óptimo o meta), sin el valor medido.
     const tile = it => {
-      let estado = '', clase = 'neutral', barra = '';
-      if (it.min != null && it.max != null) {
-        const dentro = it.valor >= it.min && it.valor <= it.max;
-        const dif = it.valor < it.min ? it.min - it.valor : it.valor - it.max;
-        clase = dentro ? 'ok' : 'fuera';
-        estado = dentro ? `${ic('circle-check')}Dentro del rango` : `${ic('circle-alert')}${fmt(Math.round(dif * 100) / 100, it, true)}${u(it)} ${it.valor < it.min ? 'bajo' : 'sobre'} el rango`;
-        const lo = it.min - (it.max - it.min) * 0.6, hi = it.max + (it.max - it.min) * 0.6, pos = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
-        barra = `<div class="ni-mon-range" aria-hidden="true"><i class="band" style="left:${pos(it.min)}%;width:${pos(it.max) - pos(it.min)}%"></i><i class="dot" style="left:${pos(it.valor)}%"></i></div>
-          <div class="ni-mon-scale"><span>${fmt(it.min, it, true)}${u(it)}</span><span>Rango óptimo</span><span>${fmt(it.max, it, true)}${u(it)}</span></div>`;
-      } else if (it.meta != null) {
-        const ok = it.valor >= it.meta;
-        clase = ok ? 'ok' : 'fuera';
-        estado = ok ? `${ic('circle-check')}Cumple la meta` : `${ic('circle-alert')}${fmt(Math.round((it.meta - it.valor) * 10) / 10, it, true)} pts bajo la meta`;
-        barra = `<div class="ni-mon-bar" aria-hidden="true"><i style="width:${Math.min(100, it.valor)}%"></i><b style="left:${Math.min(100, it.meta)}%"></b></div>
-          <div class="ni-mon-scale"><span>0%</span><span>Meta ${fmt(it.meta, it, true)}%</span><span>100%</span></div>`;
-      }
-      return `<div class="ni-mon ${clase}">
+      const rango = it.min != null && it.max != null;
+      const ref = rango ? `${fmt(it.min, it, true)} – ${fmt(it.max, it, true)}${u(it)}` : it.meta != null ? `${fmt(it.meta, it, true)}${u(it)}` : '';
+      return `<div class="ni-mon">
+        <span class="ni-mon-ico">${ic(rango ? 'thermometer' : 'target')}</span>
         <small>${e(it.label)}</small>
-        <strong>${fmt(it.valor, it)}<span>${u(it)}</span></strong>
-        ${barra}
-        ${estado ? `<p class="ni-mon-st">${estado}</p>` : ''}
-        ${it.nota ? `<p class="ni-mon-nota">${e(it.nota)}</p>` : ''}
+        ${ref ? `<p class="ni-mon-tipo">${rango ? 'Rango óptimo' : 'Meta'}</p><strong>${ref}</strong>` : ''}
       </div>`;
     };
     return `<article class="ni-card ni-mon-card">

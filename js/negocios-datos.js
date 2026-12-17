@@ -440,7 +440,7 @@ const negociosIndicadores = {
             "tipo": "monitoreo",
             "capitulo": "calidad",
             "pregunta": "¿Cómo cuidamos a los pollitos en el viaje?",
-            "titulo": "Temperatura monitoreada en cada viaje",
+            "titulo": "Temperatura que se monitorea en cada viaje",
             "items": [
               {
                 "label": "Temperatura cloacal",
@@ -448,8 +448,7 @@ const negociosIndicadores = {
                 "unidad": "°C",
                 "min": 39.5,
                 "max": 40.5,
-                "decimales": 1,
-                "nota": "Por posición en la cámara (largo, ancho y altura): 39.85 – 40.02 °C."
+                "decimales": 1
               },
               {
                 "label": "Cumplimiento de temperatura cloacal",
