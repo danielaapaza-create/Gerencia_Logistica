@@ -160,9 +160,9 @@
     tabla(hojas, 'Bloques', 'Empresa').sort(porOrden).forEach(r => {
       const d = de(r, 'Bloques'); if (!d) return;
       const tipo = limpio(r.Tipo).toLowerCase();
-      if (!['split', 'ranking', 'stats'].includes(tipo)) { avisos.push('Bloques fila ' + r._fila + ': tipo "' + r.Tipo + '" no válido'); return; }
+      if (!['split', 'ranking', 'stats', 'monitoreo'].includes(tipo)) { avisos.push('Bloques fila ' + r._fila + ': tipo "' + r.Tipo + '" no válido'); return; }
       const b = { tipo, capitulo: limpio(r['Capítulo']), pregunta: limpio(r['Pregunta del capítulo']), titulo: limpio(r['Título']) };
-      if (tipo === 'stats') b.items = []; else { b.unidad = limpio(r.Unidad); b.partes = []; }
+      if (tipo === 'stats' || tipo === 'monitoreo') b.items = []; else { b.unidad = limpio(r.Unidad); b.partes = []; }
       if (tipo === 'ranking' && limpio(r['Sustantivo (ranking)'])) b.sustantivo = limpio(r['Sustantivo (ranking)']);
       if (limpio(r.Nota)) b.nota = limpio(r.Nota);
       bloques[limpio(r['ID bloque'])] = b;
@@ -173,6 +173,14 @@
       if (!b) { avisos.push('Bloques_Valores fila ' + r._fila + ': el ID "' + limpio(r['ID bloque']) + '" no existe en Bloques'); return; }
       const valor = numero(r.Valor, 'Bloques_Valores fila ' + r._fila, avisos); if (valor === null) return;
       const label = limpio(r.Etiqueta);
+      if (b.tipo === 'monitoreo') {
+        const it = { label, valor };
+        if (limpio(r.Unidad)) it.unidad = limpio(r.Unidad);
+        ['Mínimo', 'Máximo', 'Meta'].forEach((c, k) => { const v = numero(r[c], 'Bloques_Valores fila ' + r._fila, avisos); if (v !== null) it[['min', 'max', 'meta'][k]] = v; });
+        const decs = numero(r.Decimales, 'Bloques_Valores fila ' + r._fila, avisos); if (decs !== null) it.decimales = decs;
+        if (limpio(r.Nota)) it.nota = limpio(r.Nota);
+        b.items.push(it); return;
+      }
       if (b.tipo !== 'stats') { const pa = { label, valor }; if (limpio(r['Imagen (ruta)'])) pa.imagen = limpio(r['Imagen (ruta)']); b.partes.push(pa); return; }
       const it = { label, valor };
       if (si(r['Moneda (S/)'])) it.moneda = true;

@@ -437,6 +437,44 @@ const negociosIndicadores = {
         ],
         "bloques": [
           {
+            "tipo": "monitoreo",
+            "capitulo": "calidad",
+            "pregunta": "¿Cómo cuidamos a los pollitos en el viaje?",
+            "titulo": "Temperatura monitoreada en cada viaje",
+            "items": [
+              {
+                "label": "Temperatura cloacal",
+                "valor": 39.9,
+                "unidad": "°C",
+                "min": 39.5,
+                "max": 40.5,
+                "decimales": 1,
+                "nota": "Por posición en la cámara (largo, ancho y altura): 39.85 – 40.02 °C."
+              },
+              {
+                "label": "Cumplimiento de temperatura cloacal",
+                "valor": 90,
+                "unidad": "%",
+                "meta": 98
+              },
+              {
+                "label": "Temperatura de viaje",
+                "valor": 27.4,
+                "unidad": "°C",
+                "min": 24,
+                "max": 27,
+                "decimales": 1
+              },
+              {
+                "label": "Cumplimiento de temperatura de viaje",
+                "valor": 59,
+                "unidad": "%",
+                "meta": 98
+              }
+            ],
+            "nota": "Monitoreo de temperatura · dashboard de Pollo bebé."
+          },
+          {
             "tipo": "split",
             "capitulo": "entregas",
             "pregunta": "¿A dónde va la producción?",

@@ -246,6 +246,14 @@ python3 herramientas/excel_a_eventos.py LOGIXSC_Recopilacion_Hitos.xlsx
 El área de cada hito es el nombre de su pestaña. Este archivo no tiene hoja Agenda,
 así que no modifica `js/eventos-datos.js`.
 
+### Capítulo Calidad (atributos monitoreados)
+
+Un bloque con Tipo `monitoreo` (hoja Bloques) crea el capítulo **Calidad**. En
+Bloques_Valores, cada atributo lleva su valor y unidad, y además **Mínimo/Máximo**
+(rango óptimo, por ejemplo una temperatura) o **Meta** (por ejemplo un % de
+cumplimiento). La ficha indica si el valor está dentro del rango o cuánto le falta
+para la meta.
+
 ## Caché del navegador
 
 En `index.html`, los CSS y JS se cargan con `?v=AAAAMMDD` (por ejemplo
