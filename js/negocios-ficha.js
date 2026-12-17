@@ -336,10 +336,9 @@
   function capitulos(d) {
     const kp = k => (d.kpis || []).find(x => x.label.toLowerCase().startsWith(k));
     const bloques = d.bloques || [];
-    const porCap = cap => bloques.filter(b => b.tipo !== 'monitoreo' && b.tipo !== 'mensual' && (b.capitulo || ({ split: 'entregas', ranking: 'canales', stats: 'resultados' })[b.tipo]) === cap);
+    const porCap = cap => bloques.filter(b => b.tipo !== 'monitoreo' && (b.capitulo || ({ split: 'entregas', ranking: 'canales', stats: 'resultados' })[b.tipo]) === cap);
     const entregas = porCap('entregas'), canales = porCap('canales'), resultados = porCap('resultados'), queMovemos = porCap('volumen');
     const calidad = bloques.filter(b => b.tipo === 'monitoreo');
-    const mensuales = bloques.filter(b => b.tipo === 'mensual');
     const atencion = MOSTRAR_ALERTAS ? puntosAtencion(d) : [];
     const out = [];
     let n = 0;
@@ -368,7 +367,7 @@
       conProm ? 'Lo que la operación movió durante el mes, comparado con su promedio mensual.' : 'Volumen movilizado según la red logística. Cada indicador señala su periodo.',
       volumen(d) + queMovemos.map(b => `<div class="ni-sub"><h5>${e(b.pregunta || '¿Qué movemos?')}</h5></div>${splitCard(b)}`).join(''));
     if (d.flota) cap('ni-c-recursos', 'truck', 'Recursos', '¿Con qué recursos operamos?',
-      'La flota asignada a este eslabón de la red y cómo se compone.', recursos(d, kp) + (mensuales.length ? `<div class="ni-sub"><h5>${e(mensuales[0].pregunta || '¿Cómo se reparte la operación en el año?')}</h5></div><div class="ni-mes-grid">${mensuales.map(mensualCard).join('')}</div>` : ''));
+      'La flota asignada a este eslabón de la red y cómo se compone.', recursos(d, kp));
     if (calidad.length) cap('ni-c-calidad', 'thermometer', 'Calidad', calidad[0].pregunta || '¿Cómo cuidamos el producto en el viaje?',
       'Atributos que se monitorean en cada viaje y su rango óptimo o meta.', calidad.map(monitoreoCard).join(''));
     if (entregas.length) cap('ni-c-entregas', entregas[0].capitulo === 'entregas' && /entrega/i.test(entregas[0].pregunta || '') ? 'package-check' : 'layers',
@@ -596,26 +595,6 @@
         ${tile('map-pin', 'KILÓMETROS AL AÑO', ka ? corto(ka.valor) : null, ka ? (e(ka.sub) + (va ? ` · ${nf(ka.valor / va.valor)} km por viaje` : '')) : 'Sin dato de kilómetros', 'Kilómetros al año', ka ? ka.ref + (va ? ' Km por viaje = km ÷ viajes.' : '') : '')}
       </div>
     </div>`;
-  }
-
-  /* ---------- Serie mensual (p. ej. viajes y km por mes) ---------- */
-  function mensualCard(b) {
-    const ps = b.partes, vals = ps.map(p => p.valor), n = vals.length || 1;
-    const max = Math.max(...vals), min = Math.min(...vals), prom = vals.reduce((a, c) => a + c, 0) / n, tot = vals.reduce((a, c) => a + c, 0);
-    const iMax = vals.indexOf(max), iMin = vals.indexOf(min);
-    const cor = v => v >= 100000 ? corto(v) : nf(v);
-    const ab = l => String(l).slice(0, 3);
-    const alto = v => Math.max(6, v / max * 100);
-    const miles = max >= 100000;
-    return `<article class="ni-card ni-mes-card">
-      <div class="ni-card-head"><div><h5>${e(b.titulo)}</h5>
-        <p>Total <b>${cor(tot)}</b> · promedio <b>${cor(Math.round(prom))}</b> por mes · máximo en ${e(String(ps[iMax].label).toLowerCase())} (${cor(max)}) y mínimo en ${e(String(ps[iMin].label).toLowerCase())} (${cor(min)}).</p></div></div>
-      <div class="ni-mes" role="img" aria-label="${e(b.titulo + ': ' + ps.map(p => p.label + ' ' + nf(p.valor)).join(', '))}">
-        ${ps.map((p, i) => `<div class="ni-mes-col${i === iMax ? ' max' : ''}" title="${e(p.label + ': ' + nf(p.valor))}">
-            <span class="ni-mes-val">${miles ? nf(Math.round(p.valor / 1000)) : nf(p.valor)}</span><i style="height:${alto(p.valor)}%"></i><small>${e(ab(p.label))}</small></div>`).join('')}
-      </div>
-      ${b.nota || miles ? `<p class="ni-note">${ic('info')} ${miles ? 'Valores de las barras en miles. ' : ''}${e(b.nota || '')}</p>` : ''}
-    </article>`;
   }
 
   /* ---------- Calidad: atributos monitoreados vs. rango o meta ---------- */

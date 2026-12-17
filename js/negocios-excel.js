@@ -160,7 +160,7 @@
     tabla(hojas, 'Bloques', 'Empresa').sort(porOrden).forEach(r => {
       const d = de(r, 'Bloques'); if (!d) return;
       const tipo = limpio(r.Tipo).toLowerCase();
-      if (!['split', 'ranking', 'stats', 'monitoreo', 'mensual'].includes(tipo)) { avisos.push('Bloques fila ' + r._fila + ': tipo "' + r.Tipo + '" no válido'); return; }
+      if (!['split', 'ranking', 'stats', 'monitoreo'].includes(tipo)) { avisos.push('Bloques fila ' + r._fila + ': tipo "' + r.Tipo + '" no válido'); return; }
       const b = { tipo, capitulo: limpio(r['Capítulo']), pregunta: limpio(r['Pregunta del capítulo']), titulo: limpio(r['Título']) };
       if (tipo === 'stats' || tipo === 'monitoreo') b.items = []; else { b.unidad = limpio(r.Unidad); b.partes = []; }
       if (tipo === 'ranking' && limpio(r['Sustantivo (ranking)'])) b.sustantivo = limpio(r['Sustantivo (ranking)']);
