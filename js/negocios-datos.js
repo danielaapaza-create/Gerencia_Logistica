@@ -1303,19 +1303,23 @@ const negociosIndicadores = {
         ],
         "pendientes": [
           "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
-          "Confirmar unidades y GPS: la jefatura indica 7 unidades, pero también \"8 unidades\" en el detalle y 8 con GPS."
+          "Confirmar cuántas de las 7 unidades tienen GPS (la jefatura indicó 8)."
         ],
         "area": "ALMACEN CENTRAL",
         "flota": {
           "unidades": 7,
           "composicion": [
             {
-              "label": "Flota tercera (FT)",
-              "valor": 7
+              "label": "Flota propia (FP)",
+              "valor": 2
+            },
+            {
+              "label": "Alquilada",
+              "valor": 5
             }
           ],
           "tipo": "Camión",
-          "detalle": "7 unidades · flota tercera",
+          "detalle": "7 unidades: 2 propias y 5 alquiladas",
           "imagen": "assets/img/flota/sf-almacen-central.jpg"
         },
         "flujo": [
@@ -1330,7 +1334,7 @@ const negociosIndicadores = {
             "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
-            "desc": "Flota tercera.",
+            "desc": "Flota propia y alquilada.",
             "dato": "7 unidades · 666 viajes"
           },
           {

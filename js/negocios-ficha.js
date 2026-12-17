@@ -83,6 +83,7 @@
     'Puerto Callao': ['map-pin', 'Macroinsumos que ingresan por el Puerto del Callao.'],
     'Proveedor local': ['handshake', 'Macroinsumos comprados a proveedores nacionales.'],
     'Puerto Chancay': ['map-pin', 'Macroinsumos que ingresan por el Puerto de Chancay.'],
+    'Alquilada': ['handshake', 'Unidades alquiladas a un proveedor.'],
     'Flota propia (FP)': ['badge-check', 'Unidades de la flota de la empresa.'],
     'Flota tercera (FT)': ['handshake', 'Unidades de transportistas contratados.'],
     'Renting': ['calendar', 'Unidades alquiladas a largo plazo (alquiler operativo).']
