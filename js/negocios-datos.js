@@ -1357,6 +1357,33 @@ const negociosIndicadores = {
             "nota": "Anual (PDF).",
             "icono": "bird",
             "def": "Pollos vivos transportados de las ruedas (granjas de engorde) a clientes y planta de beneficio en el año."
+          },
+          {
+            "label": "Toneladas transportadas",
+            "titulo": "Toneladas transportadas",
+            "valor": 91257,
+            "unidad": "t",
+            "nota": "Anual · dashboard de Chimu Aves vivas.",
+            "icono": "weight",
+            "def": "Peso de pollo vivo transportado a las zonas de venta y CBA en el año."
+          },
+          {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 11798,
+            "unidad": "viajes",
+            "nota": "Anual · dashboard de Chimu Aves vivas.",
+            "icono": "truck",
+            "def": "Viajes de distribución de pollo vivo en el año."
+          },
+          {
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 5691030,
+            "unidad": "km",
+            "nota": "Anual · dashboard de Chimu Aves vivas.",
+            "icono": "route",
+            "def": "Kilómetros recorridos por la flota de pollo vivo en el año."
           }
         ],
         "bloques": [
@@ -1377,6 +1404,49 @@ const negociosIndicadores = {
               }
             ],
             "nota": "Volumen anual del diagrama de red (PDF)."
+          },
+          {
+            "tipo": "ranking",
+            "capitulo": "canales",
+            "pregunta": "¿A qué zonas llevamos el pollo vivo?",
+            "titulo": "Toneladas por zona de venta",
+            "unidad": "t",
+            "partes": [
+              {
+                "label": "Piura",
+                "valor": 21670.9
+              },
+              {
+                "label": "CBA Trujillo",
+                "valor": 18719.9
+              },
+              {
+                "label": "Chiclayo",
+                "valor": 18183.6
+              },
+              {
+                "label": "Huaraz",
+                "valor": 14473.8
+              },
+              {
+                "label": "Tumbes",
+                "valor": 7631.7
+              },
+              {
+                "label": "Tarapoto",
+                "valor": 6591.9
+              },
+              {
+                "label": "Cajamarca",
+                "valor": 3899.7
+              },
+              {
+                "label": "Lima",
+                "valor": 64.4
+              }
+            ],
+            "sustantivo": "zona",
+            "nota": "Toneladas al año · dashboard de Chimu Aves vivas."
           },
           {
             "tipo": "ranking",
@@ -1409,18 +1479,19 @@ const negociosIndicadores = {
             "items": [
               {
                 "label": "Costo logístico anual",
-                "valor": 19200000,
-                "moneda": true
+                "valor": 20265683,
+                "moneda": true,
+                "nota": "Flete de distribución"
               },
               {
-                "label": "Costo por pollo",
-                "valor": 0.59,
+                "label": "Costo por km",
+                "valor": 3.56,
                 "moneda": true,
                 "decimales": 2
               },
               {
                 "label": "Costo por kg",
-                "valor": 0.23,
+                "valor": 0.22,
                 "moneda": true,
                 "decimales": 2
               },
@@ -1434,7 +1505,6 @@ const negociosIndicadores = {
           }
         ],
         "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
           "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
         ],
         "area": "AVES VIVAS",
@@ -1463,7 +1533,7 @@ const negociosIndicadores = {
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Flota tercera.",
-            "dato": "51 unidades"
+            "dato": "51 unidades · 11,798 viajes"
           },
           {
             "orden": 3,
