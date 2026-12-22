@@ -1557,14 +1557,66 @@ const negociosIndicadores = {
           {
             "label": "Pollitos movilizados",
             "titulo": "Pollitos movilizados",
-            "valor": 62000000,
+            "valor": 64130720,
             "unidad": "pollitos",
-            "nota": "Anual (PDF).",
+            "nota": "Anual · dashboard de Chimu Pollo bebé.",
             "icono": "bird",
             "def": "Pollitos bebé transportados de las plantas de incubación a las ruedas en el año."
+          },
+          {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 1371,
+            "unidad": "viajes",
+            "nota": "Anual · dashboard de Chimu Pollo bebé.",
+            "icono": "truck",
+            "def": "Viajes de pollitos desde las plantas de incubación en el año (1.11 viajes por día)."
+          },
+          {
+            "label": "Km recorridos",
+            "titulo": "Km recorridos",
+            "valor": 300080,
+            "unidad": "km",
+            "nota": "Anual · dashboard de Chimu Pollo bebé.",
+            "icono": "route",
+            "def": "Kilómetros recorridos por la flota de pollo bebé en el año."
           }
         ],
         "bloques": [
+          {
+            "tipo": "monitoreo",
+            "capitulo": "calidad",
+            "pregunta": "¿Cómo cuidamos a los pollitos en el viaje?",
+            "titulo": "Indicadores que se monitorean en cada viaje",
+            "items": [
+              {
+                "label": "Entrega a tiempo (OTD)",
+                "valor": 71,
+                "unidad": "%",
+                "meta": 90
+              },
+              {
+                "label": "Uso de capacidad",
+                "valor": 64,
+                "unidad": "%",
+                "meta": 72
+              },
+              {
+                "label": "Temperatura de viaje",
+                "valor": 0,
+                "unidad": "°C",
+                "min": 24,
+                "max": 27
+              },
+              {
+                "label": "Cumplimiento de temperatura de viaje",
+                "valor": 0,
+                "unidad": "%",
+                "meta": 95
+              }
+            ],
+            "nota": "Metas y rangos del dashboard de Chimu Pollo bebé."
+          },
           {
             "tipo": "split",
             "capitulo": "entregas",
@@ -1574,14 +1626,14 @@ const negociosIndicadores = {
             "partes": [
               {
                 "label": "PI Trujillo",
-                "valor": 61300000
+                "valor": 53630962
               },
               {
                 "label": "PI Chiclayo",
-                "valor": 976000
+                "valor": 10499758
               }
             ],
-            "nota": "Volumen anual del diagrama de red (PDF)."
+            "nota": "Pollitos al año · dashboard de Chimu Pollo bebé."
           },
           {
             "tipo": "ranking",
@@ -1633,7 +1685,6 @@ const negociosIndicadores = {
           }
         ],
         "pendientes": [
-          "Viajes y kilómetros recorridos: no figuran en el PDF.",
           "Cobertura GPS / Segurtrack de la flota: no figura en el PDF."
         ],
         "area": "POLLO BB & HI",
@@ -1659,14 +1710,14 @@ const negociosIndicadores = {
             "icono": "factory",
             "nombre": "Plantas de incubación",
             "desc": "PI Trujillo y PI Chiclayo.",
-            "dato": "98% · 2%"
+            "dato": "Trujillo 84% · Chiclayo 16%"
           },
           {
             "orden": 2,
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Renting y flota propia.",
-            "dato": "6 unidades"
+            "dato": "6 unidades · 1,371 viajes"
           },
           {
             "orden": 3,
