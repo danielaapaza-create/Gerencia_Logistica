@@ -1858,6 +1858,15 @@ const negociosIndicadores = {
             "def": "Alimento balanceado transportado desde los molinos en el año."
           },
           {
+            "label": "Viajes realizados",
+            "titulo": "Viajes realizados",
+            "valor": 10999,
+            "unidad": "viajes",
+            "nota": "Anual · dashboard de Chimu Alimento balanceado.",
+            "icono": "truck",
+            "def": "Viajes de la flota de alimento en el año: molino Trujillo 4,976, Milagro 3,306 y Sullana 2,717."
+          },
+          {
             "label": "Km recorridos",
             "titulo": "Km recorridos",
             "valor": 2160882,
@@ -1952,7 +1961,6 @@ const negociosIndicadores = {
           }
         ],
         "pendientes": [
-          "Viajes realizados: falta el dato.",
           "Cobertura GPS / Segurtrack de la flota: no figura en el PDF.",
           "Confirmar la composición de la flota de alimento (camiones, tractos y semitrailers)."
         ],
@@ -1997,7 +2005,7 @@ const negociosIndicadores = {
             "icono": "truck",
             "nombre": "Transporte",
             "desc": "Camiones y semitrailers.",
-            "dato": "30 unidades"
+            "dato": "30 unidades · 10,999 viajes"
           },
           {
             "orden": 4,
