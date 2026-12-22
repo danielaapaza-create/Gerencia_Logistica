@@ -69,6 +69,7 @@
     'Maíz': ['wheat', 'Maíz amarillo duro, principal insumo del alimento balanceado.'],
     'Torta': ['leaf', 'Torta de soya: harina proteica, insumo del alimento balanceado.'],
     'Fréjol': ['bean', 'Fréjol (grano), insumo del alimento balanceado.'],
+    'Soya': ['leaf', 'Soya (grano o torta), insumo proteico del alimento balanceado.'],
     'Recoge (cliente)': ['store', 'El cliente retira el producto con su propio transporte.'],
     'Granja propia': ['tractor', 'Producción enviada a granjas de la empresa.'],
     'Venta': ['shopping-cart', 'Producción destinada a venta a terceros.'],
@@ -605,12 +606,13 @@
     const u = it => it.unidad === '%' ? '%' : it.unidad ? ' ' + e(it.unidad) : '';
     // Se muestra qué se monitorea y su referencia (rango óptimo o meta), sin el valor medido.
     const tile = it => {
-      const rango = it.min != null && it.max != null;
-      const ref = rango ? `${fmt(it.min, it, true)} – ${fmt(it.max, it, true)}${u(it)}` : it.meta != null ? `${fmt(it.meta, it, true)}${u(it)}` : '';
+      const rango = it.min != null && it.max != null, tope = it.min == null && it.max != null;
+      const ref = rango ? `${fmt(it.min, it, true)} – ${fmt(it.max, it, true)}${u(it)}` : tope ? `${fmt(it.max, it, true)}${u(it)}` : it.meta != null ? `${fmt(it.meta, it, true)}${u(it)}` : '';
+      const tipo = rango ? 'Rango óptimo' : tope ? 'Máximo permitido' : 'Meta';
       return `<div class="ni-mon">
-        <span class="ni-mon-ico">${ic(rango ? 'thermometer' : 'target')}</span>
+        <span class="ni-mon-ico">${ic(rango ? 'thermometer' : tope ? 'shield-check' : 'target')}</span>
         <small>${e(it.label)}</small>
-        ${ref ? `<p class="ni-mon-tipo">${rango ? 'Rango óptimo' : 'Meta'}</p><strong>${ref}</strong>` : ''}
+        ${ref ? `<p class="ni-mon-tipo">${tipo}</p><strong>${ref}</strong>` : ''}
       </div>`;
     };
     return `<article class="ni-card ni-mon-card">

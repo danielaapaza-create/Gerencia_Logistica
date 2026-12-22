@@ -2003,33 +2003,80 @@ const negociosIndicadores = {
         "responsable": "José Obregoso / Clevex",
         "kpis": [
           {
-            "label": "Toneladas transportadas",
-            "titulo": "Toneladas transportadas",
-            "valor": 430000,
+            "label": "Toneladas ejecutadas",
+            "titulo": "Toneladas ejecutadas",
+            "valor": 254657,
             "unidad": "t",
-            "nota": "Anual (PDF).",
+            "nota": "Anual · dashboard de Chimu Macroinsumos.",
             "icono": "weight",
-            "def": "Macroinsumos transportados de puertos y almacén tercero a molinos en el año."
+            "def": "Toneladas de macroinsumos recepcionadas en el año (Salaverry y Paita); 99.8% de lo manifestado."
           }
         ],
         "bloques": [
           {
             "tipo": "split",
+            "capitulo": "volumen",
+            "pregunta": "¿Qué movemos?",
+            "titulo": "Toneladas ejecutadas por producto",
+            "unidad": "t",
+            "partes": [
+              {
+                "label": "Maíz",
+                "valor": 191536,
+                "imagen": "assets/img/macroinsumos/maiz.jpg"
+              },
+              {
+                "label": "Soya",
+                "valor": 63122,
+                "imagen": "assets/img/macroinsumos/soya.jpg"
+              }
+            ],
+            "nota": "Toneladas ejecutadas al año · dashboard de Chimu Macroinsumos. Fotos de referencia (Wikimedia Commons): maíz, Danielgrad, CC BY-SA 3.0; soya, USDA, dominio público."
+          },
+          {
+            "tipo": "monitoreo",
+            "capitulo": "calidad",
+            "pregunta": "¿Cómo cuidamos la carga?",
+            "titulo": "Merma máxima permitida por etapa",
+            "items": [
+              {
+                "label": "Merma en travesía",
+                "valor": 0,
+                "unidad": "%",
+                "max": 0.5
+              },
+              {
+                "label": "Merma en almacén",
+                "valor": 0,
+                "unidad": "%",
+                "max": 0.2
+              },
+              {
+                "label": "Merma en transporte",
+                "valor": 0,
+                "unidad": "%",
+                "max": 0.17
+              }
+            ],
+            "nota": "Valores máximos permitidos · dashboard de Chimu Macroinsumos."
+          },
+          {
+            "tipo": "split",
             "capitulo": "entregas",
             "pregunta": "¿Por qué puerto ingresa?",
-            "titulo": "Toneladas por puerto",
+            "titulo": "Toneladas manifestadas por puerto",
             "unidad": "t",
             "partes": [
               {
                 "label": "Puerto Salaverry",
-                "valor": 108900
+                "valor": 181189
               },
               {
                 "label": "Puerto Paita",
-                "valor": 77900
+                "valor": 73900
               }
             ],
-            "nota": "Volumen anual del diagrama de red (PDF)."
+            "nota": "Toneladas al año · dashboard de Chimu Macroinsumos."
           },
           {
             "tipo": "stats",
@@ -2039,14 +2086,25 @@ const negociosIndicadores = {
             "items": [
               {
                 "label": "Costo logístico anual",
-                "valor": 4700000,
-                "moneda": true
+                "valor": 2279747,
+                "moneda": true,
+                "nota": "Transporte + almacenaje (descarga S/ 0)"
               },
               {
                 "label": "Costo por tonelada",
-                "valor": 10.97,
+                "valor": 8.95,
                 "moneda": true,
                 "decimales": 2
+              },
+              {
+                "label": "Transporte",
+                "valor": 1467481,
+                "moneda": true
+              },
+              {
+                "label": "Almacenaje",
+                "valor": 812266,
+                "moneda": true
               },
               {
                 "label": "Peso en el costo logístico total",
@@ -2080,7 +2138,7 @@ const negociosIndicadores = {
             "icono": "map-pin",
             "nombre": "Puertos Salaverry y Paita",
             "desc": "Ingreso de macroinsumos por puerto.",
-            "dato": "Salaverry 58% · Paita 42%"
+            "dato": "Salaverry 71% · Paita 29%"
           },
           {
             "orden": 2,

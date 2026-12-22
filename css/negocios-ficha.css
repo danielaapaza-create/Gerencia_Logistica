@@ -467,3 +467,4 @@
 .ni-mon-ico{display:grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:11px;background:#fff;color:var(--navy);font-size:19px;border:1px solid #dbe6f1}
 .ni-mon-tipo{margin:10px 0 2px;font-size:11px;font-weight:700;color:#18794e}
 .ni-mon strong{margin:0;font-size:26px}
+.ni-prod-img{max-height:220px;width:100%}
