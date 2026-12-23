@@ -2096,6 +2096,33 @@ const negociosIndicadores = {
             "nota": "Toneladas al año · dashboard de Chimu Macroinsumos."
           },
           {
+            "tipo": "ranking",
+            "capitulo": "canales",
+            "pregunta": "¿En qué almacenes se recibe?",
+            "titulo": "Ingresos por almacén",
+            "unidad": "%",
+            "partes": [
+              {
+                "label": "SATI",
+                "valor": 29.97
+              },
+              {
+                "label": "Transwat",
+                "valor": 29.82
+              },
+              {
+                "label": "ATSAC Paita",
+                "valor": 28.76
+              },
+              {
+                "label": "Altra",
+                "valor": 11.45
+              }
+            ],
+            "sustantivo": "almacén",
+            "nota": "Participación en las toneladas ingresadas al año · dashboard de Chimu Macroinsumos."
+          },
+          {
             "tipo": "stats",
             "capitulo": "resultados",
             "pregunta": "¿Cuánto cuesta la operación?",
@@ -2175,7 +2202,7 @@ const negociosIndicadores = {
             "orden": 3,
             "icono": "warehouse",
             "nombre": "Almacén tercero",
-            "desc": "Se almacena y luego se traslada al molino.",
+            "desc": "SATI, Transwat, ATSAC Paita y Altra; luego se traslada al molino.",
             "dato": ""
           },
           {
